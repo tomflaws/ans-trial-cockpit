@@ -586,7 +586,7 @@ function getBc(type){ return {'Deposition':'dep','Police/Accident Report':'pol',
 
 function renderSidebar() {
   document.getElementById('sb-witnesses').innerHTML=witnesses.map(w=>
-    `<button class="sb-w ${activeWid===w.id?'active':''}" onclick="selectWitness('${w.id}')""><div class="sb-dot"></div>${esc(w.name)}</button>`
+    `<button class="sb-w ${activeWid===w.id?'active':''}" onclick="selectWitness('${w.id}')"><div class="sb-dot"></div>${esc(w.name)}</button>`
   ).join('');
   document.getElementById('sb-doc-ct').textContent=documents.length;
   document.getElementById('sb-docs').innerHTML=documents.map(d=>
