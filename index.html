@@ -8,416 +8,201 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg:        #0b0f18;
-    --bg2:       #0f1623;
-    --bg3:       #080c14;
-    --border:    #1a2030;
-    --border2:   #242e42;
-    --gold:      #c9a84c;
-    --gold-dim:  #c9a84c22;
-    --gold-mid:  #c9a84c55;
-    --text:      #d8d0c0;
-    --text-dim:  #6a7a90;
-    --text-faint:#2a3a52;
-    --red:       #c0392b;
-    --blue:      #5b8cde;
-    --green:     #81c784;
+    --bg:#0b0f18; --bg2:#0f1623; --bg3:#080c14;
+    --border:#1a2030; --border2:#242e42;
+    --gold:#c9a84c; --gold-dim:#c9a84c22; --gold-mid:#c9a84c55;
+    --text:#d8d0c0; --text-dim:#6a7a90; --text-faint:#2a3a52;
+    --red:#c0392b; --blue:#5b8cde; --green:#81c784;
   }
+  html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;}
+  ::-webkit-scrollbar{width:5px;height:5px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
 
-  html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'IBM Plex Sans', sans-serif; }
+  /* LOCK */
+  #lock-screen{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;}
+  .lock-logo{font-family:'Playfair Display',serif;font-size:28px;color:var(--gold);letter-spacing:.05em;}
+  .lock-sub{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.15em;}
+  #pw-input{background:var(--bg2);border:1px solid var(--border2);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:16px;padding:12px 20px;border-radius:6px;outline:none;width:280px;text-align:center;letter-spacing:.1em;}
+  #pw-input:focus{border-color:var(--gold-mid);}
+  #pw-err{font-size:12px;color:var(--red);font-family:'IBM Plex Mono',monospace;min-height:16px;}
+  #lock-screen button{background:var(--gold);color:var(--bg);border:none;font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:14px;padding:10px 32px;border-radius:6px;cursor:pointer;}
 
-  /* ── SCROLLBAR ── */
-  ::-webkit-scrollbar { width: 5px; height: 5px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+  /* APP */
+  #app{display:none;flex-direction:column;height:100vh;}
+  #app.visible{display:flex;}
 
-  /* ── PASSWORD SCREEN ── */
-  #lock-screen {
-    position: fixed; inset: 0; z-index: 1000;
-    background: var(--bg);
-    display: flex; align-items: center; justify-content: center;
-    flex-direction: column; gap: 24px;
-  }
-  #lock-screen .lock-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px; color: var(--gold); letter-spacing: 0.05em;
-  }
-  #lock-screen .lock-sub {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px; color: var(--text-dim);
-    text-transform: uppercase; letter-spacing: 0.15em;
-  }
-  #lock-screen input {
-    background: var(--bg2); border: 1px solid var(--border2);
-    color: var(--text); font-family: 'IBM Plex Mono', monospace;
-    font-size: 16px; padding: 12px 20px; border-radius: 6px;
-    outline: none; width: 280px; text-align: center;
-    letter-spacing: 0.1em;
-  }
-  #lock-screen input:focus { border-color: var(--gold-mid); }
-  #lock-screen .lock-err {
-    font-size: 12px; color: var(--red);
-    font-family: 'IBM Plex Mono', monospace;
-    min-height: 16px;
-  }
-  #lock-screen button {
-    background: var(--gold); color: var(--bg);
-    border: none; font-family: 'IBM Plex Sans', sans-serif;
-    font-weight: 500; font-size: 14px;
-    padding: 10px 32px; border-radius: 6px; cursor: pointer;
-    letter-spacing: 0.04em;
-  }
+  /* TOPBAR */
+  #topbar{height:52px;background:var(--bg2);border-bottom:1px solid var(--gold-dim);display:flex;align-items:center;padding:0 18px;gap:14px;flex-shrink:0;}
+  .tb-logo{font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);}
+  .tb-case{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.1em;flex:1;}
+  .tb-btn{background:none;border:1px solid transparent;color:var(--text-dim);font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:5px 13px;border-radius:4px;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;transition:all .12s;}
+  .tb-btn:hover{color:var(--text);border-color:var(--border2);}
+  .tb-btn.active{background:var(--gold-dim);border-color:var(--gold-mid);color:var(--gold);}
+  .tb-display-btn{background:var(--gold-dim);border:1px solid var(--gold-mid);color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:5px 13px;border-radius:4px;cursor:pointer;text-transform:uppercase;letter-spacing:.08em;transition:all .12s;}
+  .tb-display-btn.opened{background:#1a3a1a22;border-color:#4caf5055;color:var(--green);}
 
-  /* ── APP SHELL ── */
-  #app { display: none; flex-direction: column; height: 100vh; }
-  #app.visible { display: flex; }
+  /* BODY */
+  #body{display:flex;flex:1;overflow:hidden;}
 
-  /* ── TOPBAR ── */
-  #topbar {
-    height: 52px; background: var(--bg2);
-    border-bottom: 1px solid var(--gold-dim);
-    display: flex; align-items: center;
-    padding: 0 18px; gap: 16px; flex-shrink: 0;
-  }
-  .tb-logo { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--gold); }
-  .tb-case { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.1em; flex: 1; }
-  .tb-nav { display: flex; gap: 6px; align-items: center; }
-  .tb-btn {
-    background: none; border: 1px solid transparent;
-    color: var(--text-dim); font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 12px; padding: 5px 13px; border-radius: 4px;
-    cursor: pointer; text-transform: uppercase; letter-spacing: 0.06em;
-    transition: all 0.12s;
-  }
-  .tb-btn:hover { color: var(--text); border-color: var(--border2); }
-  .tb-btn.active { background: var(--gold-dim); border-color: var(--gold-mid); color: var(--gold); }
-  .tb-display-btn {
-    background: var(--gold-dim); border: 1px solid var(--gold-mid);
-    color: var(--gold); font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px; padding: 5px 13px; border-radius: 4px;
-    cursor: pointer; text-transform: uppercase; letter-spacing: 0.08em;
-    transition: all 0.12s;
-  }
-  .tb-display-btn.opened { background: #1a3a1a22; border-color: #4caf5055; color: var(--green); }
+  /* SIDEBAR */
+  #sidebar{width:210px;background:var(--bg);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;}
+  .sb-section{padding:14px 14px 6px;}
+  .sb-label{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.15em;margin-bottom:8px;}
+  .sb-witness{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;color:var(--text-dim);font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:7px 10px;border-radius:5px;cursor:pointer;text-align:left;margin-bottom:2px;transition:all .12s;}
+  .sb-witness:hover{background:#1a2235;color:var(--text);}
+  .sb-witness.active{background:#1a2235;color:var(--gold);}
+  .sb-dot{width:7px;height:7px;border-radius:50%;background:var(--text-faint);flex-shrink:0;transition:background .12s;}
+  .sb-witness.active .sb-dot{background:var(--gold);}
+  .sb-divider{height:1px;background:var(--border);margin:6px 0;}
+  .sb-doc-item{font-size:11px;color:var(--text-faint);padding:3px 6px;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:3px;transition:color .1s;}
+  .sb-doc-item:hover{color:var(--text-dim);}
+  .dashed-btn{display:flex;align-items:center;gap:6px;width:100%;background:none;border:1px dashed var(--border2);color:var(--text-faint);font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:6px 10px;border-radius:5px;cursor:pointer;margin-top:5px;transition:all .12s;}
+  .dashed-btn:hover{border-color:var(--gold-mid);color:var(--gold);}
+  .dashed-btn:disabled{opacity:.4;cursor:not-allowed;}
 
-  /* ── BODY ── */
-  #body { display: flex; flex: 1; overflow: hidden; }
+  /* VIEWS */
+  .view{display:none;flex:1;overflow:hidden;}
+  .view.active{display:flex;}
 
-  /* ── SIDEBAR ── */
-  #sidebar {
-    width: 210px; background: var(--bg); border-right: 1px solid var(--border);
-    display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0;
-  }
-  .sb-section { padding: 14px 14px 6px; }
-  .sb-label {
-    font-family: 'IBM Plex Mono', monospace; font-size: 9px;
-    color: var(--text-faint); text-transform: uppercase;
-    letter-spacing: 0.15em; margin-bottom: 8px;
-  }
-  .sb-witness {
-    display: flex; align-items: center; gap: 8px;
-    width: 100%; background: none; border: none;
-    color: var(--text-dim); font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 13px; padding: 7px 10px; border-radius: 5px;
-    cursor: pointer; text-align: left; margin-bottom: 2px;
-    transition: all 0.12s;
-  }
-  .sb-witness:hover { background: #1a2235; color: var(--text); }
-  .sb-witness.active { background: #1a2235; color: var(--gold); }
-  .sb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-faint); flex-shrink: 0; transition: background 0.12s; }
-  .sb-witness.active .sb-dot { background: var(--gold); }
-  .sb-divider { height: 1px; background: var(--border); margin: 6px 0; }
-  .sb-doc-item {
-    font-size: 11px; color: var(--text-faint); padding: 3px 6px;
-    cursor: pointer; overflow: hidden; white-space: nowrap;
-    text-overflow: ellipsis; border-radius: 3px; transition: color 0.1s;
-  }
-  .sb-doc-item:hover { color: var(--text-dim); }
-  .dashed-btn {
-    display: flex; align-items: center; gap: 6px; width: 100%;
-    background: none; border: 1px dashed var(--border2);
-    color: var(--text-faint); font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 12px; padding: 6px 10px; border-radius: 5px;
-    cursor: pointer; margin-top: 5px; transition: all 0.12s;
-  }
-  .dashed-btn:hover { border-color: var(--gold-mid); color: var(--gold); }
-  .dashed-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  /* SETUP */
+  #setup-view{flex-direction:column;overflow-y:auto;padding:28px;}
+  .setup-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);margin-bottom:4px;}
+  .setup-sub{color:var(--text-faint);font-size:13px;margin-bottom:24px;}
+  .setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:18px;}
+  .card-title{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px;}
+  .fl{font-size:11px;color:var(--text-faint);margin-bottom:5px;text-transform:uppercase;letter-spacing:.08em;}
+  .fi{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:8px 10px;border-radius:5px;outline:none;margin-bottom:12px;transition:border-color .15s;}
+  .fi:focus{border-color:var(--gold-mid);}
+  .fsel{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:8px 10px;border-radius:5px;outline:none;margin-bottom:12px;}
+  .doc-row{display:flex;align-items:center;justify-content:space-between;background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:8px 10px;margin-bottom:6px;}
+  .doc-row-left{display:flex;align-items:center;gap:10px;}
+  .doc-thumb{height:38px;width:28px;object-fit:cover;border:1px solid var(--border);border-radius:2px;cursor:pointer;}
+  .doc-name{font-size:13px;color:var(--text);}
+  .doc-meta{font-size:10px;color:var(--text-faint);font-family:'IBM Plex Mono',monospace;margin-top:2px;}
+  .doc-row-right{display:flex;gap:8px;align-items:center;}
+  .badge{font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;padding:2px 7px;border-radius:3px;border:1px solid;}
+  .badge-dep{color:#5b8cde;border-color:#5b8cde44;background:#5b8cde11;}
+  .badge-pol{color:#e57373;border-color:#e5737344;background:#e5737311;}
+  .badge-exh{color:#81c784;border-color:#81c78444;background:#81c78411;}
+  .badge-exp{color:#ffb74d;border-color:#ffb74d44;background:#ffb74d11;}
+  .badge-oth{color:#8a9bb0;border-color:#8a9bb044;background:#8a9bb011;}
+  .btn-primary{background:var(--gold);color:var(--bg);border:none;font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:13px;padding:8px 18px;border-radius:5px;cursor:pointer;transition:background .12s;letter-spacing:.03em;}
+  .btn-primary:hover{background:#d4b45a;}
+  .btn-primary:disabled{opacity:.4;cursor:not-allowed;}
+  .btn-ghost{background:none;border:1px solid var(--border2);color:var(--text-dim);font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:7px 14px;border-radius:5px;cursor:pointer;transition:all .12s;}
+  .btn-ghost:hover{color:var(--text);}
+  .btn-danger{background:none;border:1px solid #c0392b44;color:var(--red);font-family:'IBM Plex Sans',sans-serif;font-size:11px;padding:4px 10px;border-radius:4px;cursor:pointer;}
+  .btn-sm{background:none;border:1px solid var(--border2);color:var(--text-dim);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 9px;border-radius:4px;cursor:pointer;}
 
-  /* ── VIEWS ── */
-  .view { display: none; flex: 1; overflow: hidden; }
-  .view.active { display: flex; }
+  /* TRIAL */
+  #trial-view{flex-direction:row;}
+  #outline-panel{width:320px;border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden;}
+  .panel-hdr{padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+  .panel-title{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;}
+  .witness-hdr{padding:9px 14px;background:var(--bg3);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-shrink:0;}
+  .witness-hdr-name{font-family:'Playfair Display',serif;font-size:15px;color:var(--text);}
+  .witness-hdr-role{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-faint);text-transform:uppercase;margin-left:auto;}
+  #outline-ta{flex:1;background:transparent;border:none;color:#c8d0dc;font-family:'IBM Plex Sans',sans-serif;font-size:13px;line-height:1.7;padding:14px 16px;outline:none;resize:none;}
+  #search-panel{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+  .search-hdr{padding:12px 16px;background:var(--bg2);border-bottom:1px solid var(--border);flex-shrink:0;}
+  .mode-row{display:flex;gap:6px;margin-bottom:8px;}
+  .mode-btn{background:none;border:1px solid var(--border);color:var(--text-faint);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:4px 12px;border-radius:4px;cursor:pointer;text-transform:uppercase;letter-spacing:.08em;transition:all .12s;}
+  .mode-btn.active{background:var(--gold-dim);border-color:var(--gold-mid);color:var(--gold);}
+  .search-row{display:flex;gap:8px;}
+  #search-input{flex:1;background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:8px 12px;border-radius:5px;outline:none;transition:border-color .15s;}
+  #search-input:focus{border-color:var(--gold-mid);}
+  #search-input::placeholder{color:var(--text-faint);}
+  .search-hint{font-size:11px;color:var(--text-faint);margin-top:6px;}
+  .search-warn{font-size:11px;color:var(--red);margin-top:4px;}
+  #results-area{flex:1;overflow-y:auto;padding:12px 16px;}
+  .result-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;margin-bottom:10px;overflow:hidden;transition:border-color .12s;}
+  .result-card:hover{border-color:var(--border2);}
+  .result-card.impeach{border-left:3px solid var(--red);}
+  .result-card.keyword{border-left:3px solid var(--blue);}
+  .result-hdr{padding:8px 12px;background:var(--bg3);display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .result-hdr-left{display:flex;align-items:center;gap:8px;}
+  .result-thumb{height:24px;width:18px;object-fit:cover;border:1px solid var(--border);border-radius:2px;cursor:pointer;}
+  .result-docname{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;}
+  .result-hdr-right{display:flex;align-items:center;gap:8px;}
+  .result-cite{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--gold);white-space:nowrap;}
+  .result-label{font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--red);padding:2px 6px;border:1px solid #c0392b44;border-radius:3px;background:#c0392b11;}
+  .show-btn{background:#c0392b22;border:1px solid #c0392b55;color:var(--red);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 10px;border-radius:4px;cursor:pointer;text-transform:uppercase;letter-spacing:.08em;transition:all .12s;white-space:nowrap;}
+  .show-btn:hover{background:#c0392b33;}
+  .show-btn.pushed{background:#1a3a1a22;border-color:#4caf5055;color:var(--green);}
+  .show-btn:disabled{opacity:.5;cursor:not-allowed;}
+  .result-body{padding:10px 12px;font-size:13px;line-height:1.65;color:#c8d0dc;}
+  .result-analysis{padding:7px 12px;background:var(--bg3);border-top:1px solid var(--border);font-size:12px;color:var(--text-dim);font-style:italic;line-height:1.5;}
+  .tab-row{display:flex;border-bottom:1px solid var(--border);background:var(--bg2);flex-shrink:0;}
+  .tab-btn{background:none;border:none;border-bottom:2px solid transparent;color:var(--text-faint);font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:10px 16px;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;margin-bottom:-1px;transition:all .12s;}
+  .tab-btn:hover{color:var(--text-dim);}
+  .tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+  #docs-tab-content{flex:1;overflow-y:auto;padding:12px 16px;}
+  .doc-browse-btn{display:flex;align-items:center;gap:10px;width:100%;background:var(--bg2);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:10px 12px;border-radius:5px;cursor:pointer;text-align:left;margin-bottom:6px;transition:all .12s;}
+  .doc-browse-btn:hover{border-color:var(--border2);background:#151f30;}
+  .empty-state{padding:44px 20px;text-align:center;color:var(--text-faint);font-size:13px;line-height:1.65;}
+  .empty-icon{font-size:30px;opacity:.3;margin-bottom:10px;}
+  .spinner{width:22px;height:22px;border:2px solid var(--border2);border-top-color:var(--gold);border-radius:50%;animation:spin .75s linear infinite;margin:0 auto 12px;}
+  @keyframes spin{to{transform:rotate(360deg)}}
 
-  /* ── SETUP ── */
-  #setup-view { flex-direction: column; overflow-y: auto; padding: 28px; }
-  .setup-title { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--gold); margin-bottom: 4px; }
-  .setup-sub { color: var(--text-faint); font-size: 13px; margin-bottom: 24px; }
-  .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
-  .card-title { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 14px; }
-  .fl { font-size: 11px; color: var(--text-faint); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.08em; }
-  .fi {
-    width: 100%; background: var(--bg3); border: 1px solid var(--border);
-    color: var(--text); font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 13px; padding: 8px 10px; border-radius: 5px;
-    outline: none; margin-bottom: 12px; transition: border-color 0.15s;
-  }
-  .fi:focus { border-color: var(--gold-mid); }
-  .fsel {
-    width: 100%; background: var(--bg3); border: 1px solid var(--border);
-    color: var(--text); font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 13px; padding: 8px 10px; border-radius: 5px;
-    outline: none; margin-bottom: 12px;
-  }
-  .doc-row {
-    display: flex; align-items: center; justify-content: space-between;
-    background: var(--bg3); border: 1px solid var(--border);
-    border-radius: 5px; padding: 8px 10px; margin-bottom: 6px;
-  }
-  .doc-row-left { display: flex; align-items: center; gap: 10px; }
-  .doc-thumb { height: 38px; width: 28px; object-fit: cover; border: 1px solid var(--border); border-radius: 2px; }
-  .doc-name { font-size: 13px; color: var(--text); }
-  .doc-meta { font-size: 10px; color: var(--text-faint); font-family: 'IBM Plex Mono', monospace; margin-top: 2px; }
-  .doc-row-right { display: flex; gap: 8px; align-items: center; }
-  .badge {
-    font-family: 'IBM Plex Mono', monospace; font-size: 9px;
-    text-transform: uppercase; letter-spacing: 0.1em;
-    padding: 2px 7px; border-radius: 3px; border: 1px solid;
-  }
-  .badge-dep   { color: #5b8cde; border-color: #5b8cde44; background: #5b8cde11; }
-  .badge-pol   { color: #e57373; border-color: #e5737344; background: #e5737311; }
-  .badge-exh   { color: #81c784; border-color: #81c78444; background: #81c78411; }
-  .badge-exp   { color: #ffb74d; border-color: #ffb74d44; background: #ffb74d11; }
-  .badge-oth   { color: #8a9bb0; border-color: #8a9bb044; background: #8a9bb011; }
+  /* MODAL */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:200;}
+  .modal{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;width:560px;max-width:95vw;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;}
+  .modal.wide{width:860px;}
+  .modal-hdr{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+  .modal-title{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold);}
+  .modal-close{background:none;border:none;color:var(--text-faint);font-size:18px;cursor:pointer;line-height:1;}
+  .modal-body{padding:20px;overflow-y:auto;flex:1;}
+  .modal-foot{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;flex-shrink:0;}
+  .hint{font-size:11px;color:var(--text-faint);margin-top:4px;line-height:1.5;}
 
-  .btn-primary {
-    background: var(--gold); color: var(--bg); border: none;
-    font-family: 'IBM Plex Sans', sans-serif; font-weight: 500;
-    font-size: 13px; padding: 8px 18px; border-radius: 5px;
-    cursor: pointer; transition: background 0.12s; letter-spacing: 0.03em;
-  }
-  .btn-primary:hover { background: #d4b45a; }
-  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
-  .btn-ghost {
-    background: none; border: 1px solid var(--border2); color: var(--text-dim);
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px;
-    padding: 7px 14px; border-radius: 5px; cursor: pointer;
-    transition: all 0.12s;
-  }
-  .btn-ghost:hover { border-color: var(--border2); color: var(--text); }
-  .btn-danger {
-    background: none; border: 1px solid #c0392b44; color: var(--red);
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 11px;
-    padding: 4px 10px; border-radius: 4px; cursor: pointer;
-  }
-  .btn-sm {
-    background: none; border: 1px solid var(--border2); color: var(--text-dim);
-    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
-    padding: 3px 9px; border-radius: 4px; cursor: pointer;
-  }
+  /* PDF VIEWER MODAL */
+  #pdfview-modal .modal-body{padding:0;background:#1a1a1a;display:flex;flex-direction:column;align-items:center;overflow-y:auto;}
+  .pdf-page-img{width:100%;display:block;border-bottom:1px solid #333;}
+  .pdf-nav{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--bg3);border-top:1px solid var(--border);flex-shrink:0;}
+  .pdf-nav-btn{background:var(--bg2);border:1px solid var(--border2);color:var(--text-dim);font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 12px;border-radius:4px;cursor:pointer;}
+  .pdf-nav-btn:disabled{opacity:.3;cursor:not-allowed;}
+  .pdf-page-label{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-faint);flex:1;text-align:center;}
+  .push-from-viewer-btn{background:#c0392b22;border:1px solid #c0392b55;color:var(--red);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:4px 12px;border-radius:4px;cursor:pointer;text-transform:uppercase;letter-spacing:.08em;}
+  .push-from-viewer-btn.pushed{background:#1a3a1a22;border-color:#4caf5055;color:var(--green);}
 
-  /* ── TRIAL VIEW ── */
-  #trial-view { flex-direction: row; }
+  /* DISPLAY VIEW */
+  #display-view{display:none;position:fixed;inset:0;background:#fff;flex-direction:column;align-items:center;justify-content:center;font-family:'Times New Roman',serif;}
+  #display-view.active{display:flex;}
+  .dv-watermark{position:absolute;top:22px;left:32px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#bbb;text-transform:uppercase;letter-spacing:.12em;}
+  .dv-img{max-height:82vh;max-width:90vw;box-shadow:0 4px 40px rgba(0,0,0,.12);border:1px solid #e8e8e8;}
+  .dv-caption{margin-top:16px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;}
+  .dv-caption.red{color:#c0392b;font-weight:600;}
+  .dv-caption.gray{color:#999;}
+  .dv-text-passage{max-width:820px;padding:60px 80px;text-align:left;border-left:5px solid #c0392b;margin:0 auto;}
+  .dv-text-cite{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#999;letter-spacing:.12em;text-transform:uppercase;margin-bottom:28px;}
+  .dv-text-quote{font-size:30px;line-height:1.55;color:#1a1a1a;}
+  .dv-controls{position:absolute;bottom:18px;right:24px;display:flex;gap:8px;}
+  .dv-ctrl{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:5px 13px;border-radius:4px;cursor:pointer;text-transform:uppercase;letter-spacing:.08em;border:1px solid;transition:all .12s;}
+  .dv-ctrl.active{background:#1a1a1a;color:#fff;border-color:#1a1a1a;}
+  .dv-ctrl.inactive{background:#f5f5f5;color:#666;border-color:#ddd;}
+  .dv-ctrl.danger{background:#c0392b11;color:#c0392b;border-color:#c0392b44;}
+  .dv-blank{color:#ccc;font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.2em;text-transform:uppercase;}
 
-  /* outline panel */
-  #outline-panel {
-    width: 320px; border-right: 1px solid var(--border);
-    display: flex; flex-direction: column; flex-shrink: 0; overflow: hidden;
-  }
-  .panel-hdr {
-    padding: 10px 14px; background: var(--bg2);
-    border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between;
-    flex-shrink: 0;
-  }
-  .panel-title { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.12em; }
-  .witness-hdr {
-    padding: 9px 14px; background: var(--bg3);
-    border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
-  }
-  .witness-hdr-name { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--text); }
-  .witness-hdr-role { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--text-faint); text-transform: uppercase; margin-left: auto; }
-  #outline-ta {
-    flex: 1; background: transparent; border: none; color: #c8d0dc;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px;
-    line-height: 1.7; padding: 14px 16px; outline: none; resize: none;
-  }
-
-  /* search panel */
-  #search-panel { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-  .search-hdr { padding: 12px 16px; background: var(--bg2); border-bottom: 1px solid var(--border); flex-shrink: 0; }
-  .mode-row { display: flex; gap: 6px; margin-bottom: 8px; }
-  .mode-btn {
-    background: none; border: 1px solid var(--border);
-    color: var(--text-faint); font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px; padding: 4px 12px; border-radius: 4px;
-    cursor: pointer; text-transform: uppercase; letter-spacing: 0.08em;
-    transition: all 0.12s;
-  }
-  .mode-btn.active { background: var(--gold-dim); border-color: var(--gold-mid); color: var(--gold); }
-  .search-row { display: flex; gap: 8px; }
-  #search-input {
-    flex: 1; background: var(--bg3); border: 1px solid var(--border2);
-    color: var(--text); font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 13px; padding: 8px 12px; border-radius: 5px; outline: none;
-    transition: border-color 0.15s;
-  }
-  #search-input:focus { border-color: var(--gold-mid); }
-  #search-input::placeholder { color: var(--text-faint); }
-  .search-hint { font-size: 11px; color: var(--text-faint); margin-top: 6px; }
-  .search-warn { font-size: 11px; color: var(--red); margin-top: 4px; }
-
-  #results-area { flex: 1; overflow-y: auto; padding: 12px 16px; }
-  .result-card {
-    background: var(--bg2); border: 1px solid var(--border);
-    border-radius: 6px; margin-bottom: 10px; overflow: hidden;
-    transition: border-color 0.12s;
-  }
-  .result-card:hover { border-color: var(--border2); }
-  .result-card.impeach { border-left: 3px solid var(--red); }
-  .result-card.keyword { border-left: 3px solid var(--blue); }
-  .result-hdr {
-    padding: 8px 12px; background: var(--bg3);
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  }
-  .result-hdr-left { display: flex; align-items: center; gap: 8px; }
-  .result-thumb { height: 24px; width: 18px; object-fit: cover; border: 1px solid var(--border); border-radius: 2px; }
-  .result-docname { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
-  .result-hdr-right { display: flex; align-items: center; gap: 8px; }
-  .result-cite { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--gold); white-space: nowrap; }
-  .result-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--red); padding: 2px 6px; border: 1px solid #c0392b44; border-radius: 3px; background: #c0392b11; }
-  .show-btn {
-    background: #c0392b22; border: 1px solid #c0392b55; color: var(--red);
-    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
-    padding: 3px 10px; border-radius: 4px; cursor: pointer;
-    text-transform: uppercase; letter-spacing: 0.08em; transition: all 0.12s;
-    white-space: nowrap;
-  }
-  .show-btn:hover { background: #c0392b33; }
-  .show-btn.pushed { background: #1a3a1a22; border-color: #4caf5055; color: var(--green); }
-  .show-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .result-body { padding: 10px 12px; font-size: 13px; line-height: 1.65; color: #c8d0dc; }
-  .result-analysis { padding: 7px 12px; background: var(--bg3); border-top: 1px solid var(--border); font-size: 12px; color: var(--text-dim); font-style: italic; line-height: 1.5; }
-
-  /* tabs inside trial */
-  .tab-row { display: flex; border-bottom: 1px solid var(--border); background: var(--bg2); flex-shrink: 0; }
-  .tab-btn {
-    background: none; border: none; border-bottom: 2px solid transparent;
-    color: var(--text-faint); font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 12px; padding: 10px 16px; cursor: pointer;
-    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: -1px;
-    transition: all 0.12s;
-  }
-  .tab-btn:hover { color: var(--text-dim); }
-  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
-
-  #docs-tab-content { flex: 1; overflow-y: auto; padding: 12px 16px; }
-  .doc-browse-btn {
-    display: flex; align-items: center; gap: 10px; width: 100%;
-    background: var(--bg2); border: 1px solid var(--border);
-    color: var(--text); font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 13px; padding: 10px 12px; border-radius: 5px;
-    cursor: pointer; text-align: left; margin-bottom: 6px; transition: all 0.12s;
-  }
-  .doc-browse-btn:hover { border-color: var(--border2); background: #151f30; }
-
-  /* empty / loading */
-  .empty-state { padding: 44px 20px; text-align: center; color: var(--text-faint); font-size: 13px; line-height: 1.65; }
-  .empty-icon { font-size: 30px; opacity: 0.3; margin-bottom: 10px; }
-  .spinner {
-    width: 22px; height: 22px; border: 2px solid var(--border2);
-    border-top-color: var(--gold); border-radius: 50%;
-    animation: spin 0.75s linear infinite; margin: 0 auto 12px;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* ── MODAL ── */
-  .modal-overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.65);
-    display: flex; align-items: center; justify-content: center; z-index: 200;
-  }
-  .modal {
-    background: var(--bg2); border: 1px solid var(--border2);
-    border-radius: 8px; width: 520px; max-width: 95vw;
-    max-height: 88vh; display: flex; flex-direction: column; overflow: hidden;
-  }
-  .modal.wide { width: 720px; }
-  .modal-hdr {
-    padding: 16px 20px; border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
-  }
-  .modal-title { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--gold); }
-  .modal-close { background: none; border: none; color: var(--text-faint); font-size: 18px; cursor: pointer; line-height: 1; }
-  .modal-body { padding: 20px; overflow-y: auto; flex: 1; }
-  .modal-foot { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; flex-shrink: 0; }
-  .hint { font-size: 11px; color: var(--text-faint); margin-top: 4px; line-height: 1.5; }
-
-  /* ── DISPLAY VIEW ── */
-  #display-view {
-    display: none; position: fixed; inset: 0;
-    background: #fff; flex-direction: column;
-    align-items: center; justify-content: center;
-    font-family: 'Times New Roman', serif;
-  }
-  #display-view.active { display: flex; }
-  .dv-watermark {
-    position: absolute; top: 22px; left: 32px;
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
-    color: #bbb; text-transform: uppercase; letter-spacing: 0.12em;
-  }
-  .dv-img { max-height: 82vh; max-width: 90vw; box-shadow: 0 4px 40px rgba(0,0,0,0.12); border: 1px solid #e8e8e8; }
-  .dv-caption {
-    margin-top: 16px; font-family: 'IBM Plex Mono', monospace;
-    font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
-  }
-  .dv-caption.red { color: #c0392b; font-weight: 600; }
-  .dv-caption.gray { color: #999; }
-  .dv-text-passage {
-    max-width: 820px; padding: 60px 80px; text-align: left;
-    border-left: 5px solid #c0392b; margin: 0 auto;
-  }
-  .dv-text-cite { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #999; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 28px; }
-  .dv-text-quote { font-size: 30px; line-height: 1.55; color: #1a1a1a; }
-  .dv-controls {
-    position: absolute; bottom: 18px; right: 24px;
-    display: flex; gap: 8px;
-  }
-  .dv-ctrl {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
-    padding: 5px 13px; border-radius: 4px; cursor: pointer;
-    text-transform: uppercase; letter-spacing: 0.08em; border: 1px solid;
-    transition: all 0.12s;
-  }
-  .dv-ctrl.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
-  .dv-ctrl.inactive { background: #f5f5f5; color: #666; border-color: #ddd; }
-  .dv-ctrl.danger { background: #c0392b11; color: #c0392b; border-color: #c0392b44; }
-  .dv-blank { color: #ccc; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; }
-
-  /* row util */
-  .row { display: flex; gap: 10px; align-items: flex-start; }
-  .flex1 { flex: 1; }
-
-  @media (max-width: 768px) {
-    .setup-grid { grid-template-columns: 1fr; }
-    .modal { width: 95vw; }
-    #outline-panel { width: 260px; }
-  }
+  .row{display:flex;gap:10px;align-items:flex-start;}
+  .flex1{flex:1;}
+  @media(max-width:768px){.setup-grid{grid-template-columns:1fr;}.modal{width:95vw;}#outline-panel{width:260px;}}
 </style>
 </head>
 <body>
 
-<!-- ══ LOCK SCREEN ══ -->
+<!-- LOCK -->
 <div id="lock-screen">
   <div class="lock-logo">⚖ Trial Cockpit</div>
   <div class="lock-sub">Altman Nussbaum Shunnarah</div>
   <input type="password" id="pw-input" placeholder="Password" autocomplete="current-password">
-  <div class="lock-err" id="pw-err"></div>
+  <div id="pw-err" class="lock-err" style="min-height:16px;font-size:12px;color:var(--red);font-family:'IBM Plex Mono',monospace;"></div>
   <button onclick="checkPassword()">Enter</button>
 </div>
 
-<!-- ══ DISPLAY VIEW (second tab) ══ -->
+<!-- DISPLAY TAB -->
 <div id="display-view">
   <div class="dv-watermark" id="dv-watermark"></div>
   <div id="dv-content"></div>
@@ -428,23 +213,19 @@
   </div>
 </div>
 
-<!-- ══ MAIN APP ══ -->
+<!-- APP -->
 <div id="app">
-
-  <!-- TOPBAR -->
   <div id="topbar">
     <div class="tb-logo">⚖ Trial Cockpit</div>
     <div class="tb-case" id="tb-case-label"></div>
-    <div class="tb-nav">
+    <div class="tb-nav" style="display:flex;gap:6px;align-items:center;">
       <button class="tb-display-btn" id="display-tab-btn" onclick="openDisplayTab()">Open Display Tab</button>
       <button class="tb-btn active" id="nav-setup" onclick="switchView('setup')">Setup</button>
       <button class="tb-btn" id="nav-trial" onclick="switchView('trial')">Trial</button>
     </div>
   </div>
 
-  <!-- BODY -->
   <div id="body">
-
     <!-- SIDEBAR -->
     <div id="sidebar">
       <div class="sb-section">
@@ -466,7 +247,6 @@
       <div class="setup-title">Case Setup</div>
       <div class="setup-sub">Configure your case, witnesses, and documents before entering trial.</div>
       <div class="setup-grid">
-
         <div class="card">
           <div class="card-title">Case Information</div>
           <div class="fl">Case Name</div>
@@ -476,21 +256,16 @@
           <div class="fl">Court</div>
           <input class="fi" id="case-court" value="Norfolk Superior Court">
         </div>
-
         <div class="card">
           <div class="card-title">Witnesses (<span id="witness-count">0</span>)</div>
           <div id="witness-setup-list"></div>
           <button class="dashed-btn" style="width:100%;margin:0;margin-top:4px;" onclick="openModal('witness-modal')">+ Add Witness</button>
         </div>
-
         <div class="card" style="grid-column:1/-1;">
           <div class="card-title">Documents (<span id="doc-count-setup">0</span>)</div>
-          <div id="doc-setup-list">
-            <div style="color:var(--text-faint);font-size:13px;margin-bottom:10px;">No documents uploaded. Use the sidebar to upload PDFs.</div>
-          </div>
+          <div id="doc-setup-list"><div style="color:var(--text-faint);font-size:13px;margin-bottom:10px;">No documents uploaded. Use the sidebar to upload PDFs.</div></div>
           <button class="btn-primary" style="margin-top:6px;" onclick="document.getElementById('pdf-file-input').click()">Upload PDF</button>
         </div>
-
       </div>
       <div style="margin-top:22px;" id="enter-trial-wrap" style="display:none;">
         <button class="btn-primary" onclick="enterTrial()">→ Enter Trial Mode</button>
@@ -499,8 +274,6 @@
 
     <!-- TRIAL VIEW -->
     <div class="view" id="trial-view">
-
-      <!-- OUTLINE PANEL -->
       <div id="outline-panel">
         <div class="witness-hdr" id="witness-hdr" style="display:none;">
           <div style="width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
@@ -511,17 +284,15 @@
           <div class="panel-title">Exam Outline</div>
           <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text-faint);">auto-saved</div>
         </div>
-        <textarea id="outline-ta" placeholder="Type your exam outline here…&#10;&#10;Use the search panel on the right to find impeachment material, then tap ▶ Show to push to the display."></textarea>
+        <textarea id="outline-ta" placeholder="Type your exam outline here…&#10;&#10;Use the search panel to find impeachment material, then tap ▶ Show to push to the display."></textarea>
       </div>
 
-      <!-- SEARCH PANEL -->
       <div id="search-panel">
         <div class="tab-row">
           <button class="tab-btn active" id="tab-search" onclick="switchTab('search')">Search & Impeach</button>
           <button class="tab-btn" id="tab-docs" onclick="switchTab('docs')">Documents</button>
         </div>
 
-        <!-- Search content -->
         <div id="search-tab-content" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
           <div class="search-hdr">
             <div class="mode-row">
@@ -537,41 +308,28 @@
           </div>
           <div id="results-area">
             <div class="empty-state">
-              <div class="empty-icon" id="empty-icon">⚡</div>
-              <div id="empty-msg">When a witness says something on the stand, type it above. The AI will find contradictions in loaded depositions and reports.</div>
+              <div class="empty-icon">⚡</div>
+              <div>When a witness says something on the stand, type it above. The AI will find contradictions in loaded depositions and reports.</div>
             </div>
           </div>
         </div>
 
-        <!-- Docs content -->
         <div id="docs-tab-content" style="display:none;flex:1;overflow-y:auto;padding:12px 16px;">
-          <div class="empty-state" id="docs-empty" style="display:none;">
-            <div class="empty-icon">📄</div>
-            No documents loaded. Go to Setup to upload PDFs.
-          </div>
+          <div class="empty-state" id="docs-empty"><div class="empty-icon">📄</div>No documents loaded.</div>
           <div id="docs-browse-list"></div>
         </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-      </div><!-- /search-panel -->
-    </div><!-- /trial-view -->
-
-  </div><!-- /body -->
-</div><!-- /app -->
-
-<!-- ══ MODALS ══ -->
-
-<!-- Witness modal -->
+<!-- MODALS -->
 <div class="modal-overlay" id="witness-modal" style="display:none;" onclick="closeModal('witness-modal',event)">
   <div class="modal" onclick="event.stopPropagation()">
-    <div class="modal-hdr">
-      <div class="modal-title">Add Witness</div>
-      <button class="modal-close" onclick="closeModal('witness-modal')">✕</button>
-    </div>
+    <div class="modal-hdr"><div class="modal-title">Add Witness</div><button class="modal-close" onclick="closeModal('witness-modal')">✕</button></div>
     <div class="modal-body">
-      <div class="fl">Full Name</div>
-      <input class="fi" id="new-witness-name" placeholder="John Smith">
-      <div class="fl">Role / Description</div>
-      <input class="fi" id="new-witness-role" placeholder="Defendant, eyewitness, treating physician, expert…">
+      <div class="fl">Full Name</div><input class="fi" id="new-witness-name" placeholder="John Smith">
+      <div class="fl">Role / Description</div><input class="fi" id="new-witness-role" placeholder="Defendant, eyewitness, treating physician…">
     </div>
     <div class="modal-foot">
       <button class="btn-ghost" onclick="closeModal('witness-modal')">Cancel</button>
@@ -580,26 +338,17 @@
   </div>
 </div>
 
-<!-- Doc confirm modal (after PDF upload) -->
 <div class="modal-overlay" id="doc-modal" style="display:none;" onclick="closeModal('doc-modal',event)">
   <div class="modal" onclick="event.stopPropagation()">
-    <div class="modal-hdr">
-      <div class="modal-title">Add Document</div>
-      <button class="modal-close" onclick="closeModal('doc-modal')">✕</button>
-    </div>
+    <div class="modal-hdr"><div class="modal-title">Add Document</div><button class="modal-close" onclick="closeModal('doc-modal')">✕</button></div>
     <div class="modal-body">
       <div class="row" style="margin-bottom:14px;">
         <img id="doc-modal-thumb" src="" alt="Cover" style="height:80px;width:60px;object-fit:cover;border:1px solid var(--border);border-radius:3px;flex-shrink:0;">
         <div class="flex1">
-          <div class="fl">Document Name</div>
-          <input class="fi" id="new-doc-name" placeholder="Smith Deposition 3/15/24">
+          <div class="fl">Document Name</div><input class="fi" id="new-doc-name" placeholder="Smith Deposition 3/15/24">
           <div class="fl">Type</div>
           <select class="fsel" id="new-doc-type">
-            <option>Deposition</option>
-            <option>Police/Accident Report</option>
-            <option>Exhibit/Photo</option>
-            <option>Expert Report</option>
-            <option>Other</option>
+            <option>Deposition</option><option>Police/Accident Report</option><option>Exhibit/Photo</option><option>Expert Report</option><option>Other</option>
           </select>
         </div>
       </div>
@@ -614,36 +363,38 @@
   </div>
 </div>
 
-<!-- Doc view modal -->
-<div class="modal-overlay" id="docview-modal" style="display:none;" onclick="closeModal('docview-modal',event)">
-  <div class="modal wide" onclick="event.stopPropagation()">
+<!-- PDF VIEWER MODAL -->
+<div class="modal-overlay" id="pdfview-modal" style="display:none;" onclick="closeModal('pdfview-modal',event)">
+  <div class="modal wide" onclick="event.stopPropagation()" style="max-height:92vh;">
     <div class="modal-hdr">
       <div>
-        <div class="modal-title" id="docview-title"></div>
-        <div style="margin-top:4px;display:flex;gap:8px;align-items:center;" id="docview-meta"></div>
+        <div class="modal-title" id="pdfview-title"></div>
+        <div style="margin-top:4px;display:flex;gap:8px;" id="pdfview-meta"></div>
       </div>
-      <button class="modal-close" onclick="closeModal('docview-modal')">✕</button>
+      <button class="modal-close" onclick="closeModal('pdfview-modal')">✕</button>
     </div>
-    <div class="modal-body">
-      <pre id="docview-text" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-dim);line-height:1.7;white-space:pre-wrap;word-break:break-word;background:var(--bg3);padding:14px;border-radius:5px;max-height:450px;overflow-y:auto;"></pre>
+    <div class="modal-body" id="pdfview-body" style="padding:0;background:#1a1a1a;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;">
+      <canvas id="pdf-canvas" style="max-width:100%;display:block;"></canvas>
     </div>
-    <div class="modal-foot">
-      <button class="btn-ghost" onclick="closeModal('docview-modal')">Close</button>
+    <div class="pdf-nav">
+      <button class="pdf-nav-btn" id="pdf-prev" onclick="pdfChangePage(-1)">← Prev</button>
+      <div class="pdf-page-label" id="pdf-page-label">Page 1 of 1</div>
+      <button class="pdf-nav-btn" id="pdf-next" onclick="pdfChangePage(1)">Next →</button>
+      <button class="push-from-viewer-btn" id="push-viewer-btn" onclick="pushCurrentPageToDisplay()">▶ Push to Display</button>
     </div>
   </div>
 </div>
 
-<!-- ══ SCRIPT ══ -->
 <script>
-// ── Password ──
 const PASSWORD = 'ANSFlaws2024';
-const DISPLAY_STORAGE_KEY = 'tc_display_v2';
+const DISPLAY_KEY = 'tc_display_v3';
 const SESSION_KEY = 'tc_auth';
-const isDisplayTab = window.location.hash === '#display';
+const isDisplay = window.location.hash === '#display';
 
+// ── Auth ──
 function checkPassword() {
-  const val = document.getElementById('pw-input').value;
-  if (val === PASSWORD) {
+  const v = document.getElementById('pw-input').value;
+  if (v === PASSWORD) {
     sessionStorage.setItem(SESSION_KEY, '1');
     document.getElementById('lock-screen').style.display = 'none';
     init();
@@ -653,45 +404,39 @@ function checkPassword() {
   }
 }
 document.getElementById('pw-input').addEventListener('keydown', e => { if (e.key === 'Enter') checkPassword(); });
-
-// Auto-unlock if session exists
-if (sessionStorage.getItem(SESSION_KEY)) {
-  document.getElementById('lock-screen').style.display = 'none';
-  init();
-}
+if (sessionStorage.getItem(SESSION_KEY)) { document.getElementById('lock-screen').style.display = 'none'; init(); }
 
 // ── State ──
-let witnesses = [];       // { id, name, role }
-let documents = [];       // { id, name, type, witnessId, pdfDoc, numPages, text, coverUrl }
-let activeWitnessId = null;
-let outlines = {};        // id -> text
-let searchMode = 'impeach';
-let pendingPdf = null;    // temp holder while modal is open
-let displayTabOpen = false;
-let currentTab = 'search'; // search | docs
-let pushedKey = null;     // docId+citation of last pushed result
+let witnesses = [], documents = [], activeWitnessId = null, outlines = {};
+let searchMode = 'impeach', pendingPdf = null, displayTabOpen = false;
+let pushedKey = null;
+let pdfViewerDoc = null, pdfViewerPage = 1, pdfViewerDocId = null;
 let idCtr = 1;
 const uid = () => String(idCtr++);
 
-// ── PDF.js loader ──
-let pdfJsReady = false;
+// ── PDF.js ──
+let pdfJsLoaded = false;
 function loadPdfJs() {
   return new Promise(resolve => {
-    if (window.pdfjsLib && pdfJsReady) { resolve(window.pdfjsLib); return; }
-    if (window.pdfjsLib) { pdfJsReady = true; resolve(window.pdfjsLib); return; }
+    if (pdfJsLoaded) { resolve(window.pdfjsLib); return; }
     const s = document.createElement('script');
     s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
     s.onload = () => {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      pdfJsReady = true;
-      resolve(window.pdfjsLib);
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      pdfJsLoaded = true; resolve(window.pdfjsLib);
     };
     document.head.appendChild(s);
   });
 }
 
-async function renderPage(pdfDoc, pageNum, scale) {
+async function renderPageToCanvas(pdfDoc, pageNum, canvas, scale) {
+  const page = await pdfDoc.getPage(pageNum);
+  const vp = page.getViewport({ scale: scale || 1.8 });
+  canvas.width = vp.width; canvas.height = vp.height;
+  await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+}
+
+async function renderPageToDataUrl(pdfDoc, pageNum, scale) {
   const page = await pdfDoc.getPage(pageNum);
   const vp = page.getViewport({ scale: scale || 1.8 });
   const canvas = document.createElement('canvas');
@@ -712,53 +457,37 @@ async function extractText(pdfDoc) {
 
 // ── Init ──
 function init() {
-  if (isDisplayTab) {
-    document.getElementById('display-view').classList.add('active');
-    startDisplayPoll();
-    return;
-  }
+  if (isDisplay) { document.getElementById('display-view').classList.add('active'); startDisplayPoll(); return; }
   document.getElementById('app').classList.add('visible');
   renderAll();
 }
 
-// ── Routing ──
+// ── Navigation ──
 function switchView(v) {
   document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
   document.getElementById(v + '-view').classList.add('active');
   document.querySelectorAll('.tb-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('nav-' + v).classList.add('active');
 }
-
 function enterTrial() {
   if (!witnesses.length) return;
   if (!activeWitnessId) selectWitness(witnesses[0].id);
   switchView('trial');
 }
-
 function switchTab(t) {
-  currentTab = t;
   document.getElementById('search-tab-content').style.display = t === 'search' ? 'flex' : 'none';
   document.getElementById('docs-tab-content').style.display = t === 'docs' ? 'flex' : 'none';
   document.getElementById('tab-search').classList.toggle('active', t === 'search');
   document.getElementById('tab-docs').classList.toggle('active', t === 'docs');
   if (t === 'docs') renderDocsBrowse();
 }
-
 function setMode(m) {
   searchMode = m;
   document.getElementById('mode-impeach').classList.toggle('active', m === 'impeach');
   document.getElementById('mode-keyword').classList.toggle('active', m === 'keyword');
-  document.getElementById('search-input').placeholder = m === 'impeach'
-    ? 'Type what the witness just said on the stand…'
-    : 'Search by keyword or topic…';
-  document.getElementById('search-hint').textContent = m === 'impeach'
-    ? 'AI scans all loaded PDFs for contradictions with this testimony.'
-    : 'Search all loaded PDFs by keyword or topic.';
-  document.getElementById('empty-icon').textContent = m === 'impeach' ? '⚡' : '🔍';
-  document.getElementById('empty-msg').textContent = m === 'impeach'
-    ? 'When a witness says something on the stand, type it above. The AI will find contradictions in loaded depositions and reports.'
-    : 'Enter a keyword or topic to search across all loaded PDFs.';
-  document.getElementById('results-area').innerHTML = `<div class="empty-state"><div class="empty-icon" id="empty-icon">${m==='impeach'?'⚡':'🔍'}</div><div id="empty-msg">${document.getElementById('empty-msg').textContent}</div></div>`;
+  document.getElementById('search-input').placeholder = m === 'impeach' ? 'Type what the witness just said on the stand…' : 'Search by keyword or topic…';
+  document.getElementById('search-hint').textContent = m === 'impeach' ? 'AI scans all loaded PDFs for contradictions with this testimony.' : 'Search all loaded PDFs by keyword or topic.';
+  document.getElementById('results-area').innerHTML = `<div class="empty-state"><div class="empty-icon">${m==='impeach'?'⚡':'🔍'}</div><div>${m==='impeach'?'Type what the witness says on the stand above.':'Enter a keyword or topic to search all PDFs.'}</div></div>`;
 }
 
 // ── Witnesses ──
@@ -772,13 +501,11 @@ function addWitness() {
   closeModal('witness-modal');
   renderAll();
 }
-
 function removeWitness(id) {
   witnesses = witnesses.filter(w => w.id !== id);
   if (activeWitnessId === id) activeWitnessId = null;
   renderAll();
 }
-
 function selectWitness(id) {
   if (activeWitnessId) outlines[activeWitnessId] = document.getElementById('outline-ta').value;
   activeWitnessId = id;
@@ -797,217 +524,156 @@ function selectWitness(id) {
 
 // ── PDF Upload ──
 async function handlePdfUpload(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const uploadBtn = document.getElementById('upload-btn');
-  uploadBtn.textContent = 'Reading PDF…';
-  uploadBtn.disabled = true;
-
+  const file = event.target.files[0]; if (!file) return;
+  const btn = document.getElementById('upload-btn');
+  btn.textContent = 'Reading PDF…'; btn.disabled = true;
   try {
     const pdfJs = await loadPdfJs();
     const buf = await file.arrayBuffer();
     const pdfDoc = await pdfJs.getDocument({ data: buf }).promise;
     const text = await extractText(pdfDoc);
-    const coverUrl = await renderPage(pdfDoc, 1, 1.6);
+    const coverUrl = await renderPageToDataUrl(pdfDoc, 1, 1.6);
     pendingPdf = { pdfDoc, text, coverUrl, numPages: pdfDoc.numPages };
-
-    // Pre-fill modal
     document.getElementById('new-doc-name').value = file.name.replace(/\.pdf$/i, '');
     document.getElementById('doc-modal-thumb').src = coverUrl;
     document.getElementById('doc-page-count').textContent = `${pdfDoc.numPages} pages extracted and ready to search.`;
-
-    // Populate witness selector
     const sel = document.getElementById('new-doc-witness');
-    sel.innerHTML = '<option value="">All witnesses</option>' +
-      witnesses.map(w => `<option value="${w.id}">${w.name}</option>`).join('');
-
+    sel.innerHTML = '<option value="">All witnesses</option>' + witnesses.map(w => `<option value="${w.id}">${escHtml(w.name)}</option>`).join('');
     openModal('doc-modal');
-  } catch (e) {
-    alert('Failed to read PDF. Please try again.');
-    console.error(e);
-  }
-
-  uploadBtn.textContent = '+ Upload PDF';
-  uploadBtn.disabled = false;
+  } catch(e) { alert('Failed to read PDF.'); console.error(e); }
+  btn.textContent = '+ Upload PDF'; btn.disabled = false;
   event.target.value = '';
 }
-
 function confirmAddDoc() {
   if (!pendingPdf) return;
-  const name = document.getElementById('new-doc-name').value.trim();
-  if (!name) return;
-  const type = document.getElementById('new-doc-type').value;
-  const witnessId = document.getElementById('new-doc-witness').value;
-  documents.push({
-    id: uid(), name, type, witnessId,
-    pdfDoc: pendingPdf.pdfDoc,
-    numPages: pendingPdf.numPages,
-    text: pendingPdf.text,
-    coverUrl: pendingPdf.coverUrl,
-  });
-  pendingPdf = null;
-  closeModal('doc-modal');
-  renderAll();
+  const name = document.getElementById('new-doc-name').value.trim(); if (!name) return;
+  documents.push({ id: uid(), name, type: document.getElementById('new-doc-type').value, witnessId: document.getElementById('new-doc-witness').value, pdfDoc: pendingPdf.pdfDoc, numPages: pendingPdf.numPages, text: pendingPdf.text, coverUrl: pendingPdf.coverUrl });
+  pendingPdf = null; closeModal('doc-modal'); renderAll();
 }
+function removeDoc(id) { documents = documents.filter(d => d.id !== id); renderAll(); }
 
-function removeDoc(id) {
-  documents = documents.filter(d => d.id !== id);
-  renderAll();
+// ── PDF Viewer ──
+async function openPdfViewer(docId, startPage) {
+  const doc = documents.find(d => d.id === docId); if (!doc) return;
+  pdfViewerDoc = doc; pdfViewerPage = startPage || 1; pdfViewerDocId = docId;
+  const badgeClass = getBadgeClass(doc.type);
+  const wName = witnesses.find(w => w.id === doc.witnessId)?.name;
+  document.getElementById('pdfview-title').textContent = doc.name;
+  document.getElementById('pdfview-meta').innerHTML =
+    `<span class="badge badge-${badgeClass}">${escHtml(doc.type)}</span>` +
+    (wName ? `<span style="font-size:11px;color:var(--text-faint);">${escHtml(wName)}</span>` : '') +
+    `<span style="font-size:11px;color:var(--text-faint);font-family:'IBM Plex Mono',monospace;">${doc.numPages} pages</span>`;
+  openModal('pdfview-modal');
+  await renderPdfViewerPage();
+}
+async function renderPdfViewerPage() {
+  if (!pdfViewerDoc) return;
+  const canvas = document.getElementById('pdf-canvas');
+  document.getElementById('pdf-page-label').textContent = `Page ${pdfViewerPage} of ${pdfViewerDoc.numPages}`;
+  document.getElementById('pdf-prev').disabled = pdfViewerPage <= 1;
+  document.getElementById('pdf-next').disabled = pdfViewerPage >= pdfViewerDoc.numPages;
+  // Scale to fit modal width (~820px)
+  const scale = Math.min(2.0, 820 / 612);
+  await renderPageToCanvas(pdfViewerDoc.pdfDoc, pdfViewerPage, canvas, scale);
+}
+async function pdfChangePage(delta) {
+  const next = pdfViewerPage + delta;
+  if (next < 1 || next > pdfViewerDoc.numPages) return;
+  pdfViewerPage = next;
+  await renderPdfViewerPage();
+}
+async function pushCurrentPageToDisplay() {
+  if (!pdfViewerDoc) return;
+  const btn = document.getElementById('push-viewer-btn');
+  btn.textContent = 'Pushing…'; btn.disabled = true;
+  const coverUrl = pdfViewerDoc.coverUrl;
+  const pageUrl = await renderPageToDataUrl(pdfViewerDoc.pdfDoc, pdfViewerPage, 2.0);
+  const payload = JSON.stringify({ docName: pdfViewerDoc.name, citation: `p. ${pdfViewerPage}`, passage: '', coverUrl, pageUrl, pushedAt: Date.now() });
+  localStorage.setItem(DISPLAY_KEY, payload);
+  btn.textContent = '✓ On Display'; btn.classList.add('pushed'); btn.disabled = false;
 }
 
 // ── Search ──
 async function runSearch() {
-  const query = document.getElementById('search-input').value.trim();
-  if (!query) return;
-
-  const relevantDocs = documents.filter(d =>
-    !activeWitnessId || !d.witnessId || d.witnessId === activeWitnessId
-  );
-
+  const query = document.getElementById('search-input').value.trim(); if (!query) return;
+  const relevantDocs = documents.filter(d => !activeWitnessId || !d.witnessId || d.witnessId === activeWitnessId);
   if (!relevantDocs.length) {
-    document.getElementById('results-area').innerHTML =
-      `<div class="empty-state"><div class="empty-icon">📄</div>No documents loaded. Upload PDFs in Setup first.</div>`;
+    document.getElementById('results-area').innerHTML = `<div class="empty-state"><div class="empty-icon">📄</div>No documents loaded. Upload PDFs in Setup first.</div>`;
     return;
   }
-
-  document.getElementById('results-area').innerHTML =
-    `<div class="empty-state"><div class="spinner"></div>Scanning ${relevantDocs.length} document${relevantDocs.length!==1?'s':''}…</div>`;
+  document.getElementById('results-area').innerHTML = `<div class="empty-state"><div class="spinner"></div>Scanning ${relevantDocs.length} document${relevantDocs.length!==1?'s':''}…</div>`;
   document.getElementById('search-go-btn').disabled = true;
 
-  const docsContext = relevantDocs.map(d =>
-    `[DOCUMENT: "${d.name}" | TYPE: ${d.type} | DOC_ID: ${d.id} | PAGES: ${d.numPages}]\n${d.text}`
-  ).join('\n\n---\n\n');
-
+  const docsContext = relevantDocs.map(d => `[DOCUMENT: "${d.name}" | TYPE: ${d.type} | DOC_ID: ${d.id} | PAGES: ${d.numPages}]\n${d.text}`).join('\n\n---\n\n');
   const w = witnesses.find(x => x.id === activeWitnessId);
-  const witnessDesc = w ? `${w.name}${w.role ? ' (' + w.role + ')' : ''}` : 'the witness';
+  const witnessDesc = w ? `${w.name}${w.role?' ('+w.role+')':''}` : 'the witness';
 
   const systemPrompt = searchMode === 'impeach'
-    ? `You are a trial assistant for a plaintiff's personal injury attorney. Find impeachment material — passages that CONTRADICT the on-stand testimony described.
-
-Return a JSON array. Each item:
-{
-  "docId": "<exact DOC_ID from document header>",
-  "docName": "<document name>",
-  "pageNum": <integer — the page number where the contradiction appears>,
-  "citation": "<e.g. 'p. 42, ll. 14-18'>",
-  "passage": "<verbatim or near-verbatim passage from the document>",
-  "analysis": "<1-2 sentences explaining how this contradicts the on-stand testimony>"
-}
-
-Include only genuine contradictions. Return ONLY valid JSON array, no preamble.`
-    : `You are a trial assistant. Find all passages relevant to the search query.
-
-Return a JSON array. Each item:
-{
-  "docId": "<exact DOC_ID>",
-  "docName": "<document name>",
-  "pageNum": <integer page number>,
-  "citation": "<e.g. 'p. 12, ll. 3-8'>",
-  "passage": "<relevant passage>",
-  "analysis": "<1 sentence on relevance>"
-}
-
-Return ONLY valid JSON array, no preamble.`;
+    ? `You are a trial assistant for a plaintiff's personal injury attorney. Find impeachment material — passages that CONTRADICT the on-stand testimony.
+Return a JSON array. Each item: {"docId":"<exact DOC_ID>","docName":"<name>","pageNum":<integer>,"citation":"<e.g. p. 42, ll. 14-18>","passage":"<verbatim passage>","analysis":"<1-2 sentences on contradiction>"}
+Only include genuine contradictions. Return ONLY valid JSON array.`
+    : `You are a trial assistant. Find passages relevant to the search query.
+Return a JSON array. Each item: {"docId":"<DOC_ID>","docName":"<name>","pageNum":<integer>,"citation":"<citation>","passage":"<passage>","analysis":"<1 sentence on relevance>"}
+Return ONLY valid JSON array.`;
 
   const userMsg = searchMode === 'impeach'
-    ? `Witness on stand: ${witnessDesc}\nWhat they just said: "${query}"\n\nSearch these documents for contradictions:\n\n${docsContext}`
-    : `Search query: "${query}"\n\nSearch these documents:\n\n${docsContext}`;
+    ? `Witness: ${witnessDesc}\nTestimony on stand: "${query}"\n\nDocuments:\n${docsContext}`
+    : `Query: "${query}"\n\nDocuments:\n${docsContext}`;
 
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch('/api/claude', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        system: systemPrompt,
-        messages: [{ role: 'user', content: userMsg }],
-      }),
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, system: systemPrompt, messages: [{ role: 'user', content: userMsg }] }),
     });
     const data = await res.json();
     const raw = (data.content || []).map(b => b.text || '').join('');
-    const cleaned = raw.replace(/```json|```/g, '').trim();
-    const results = JSON.parse(cleaned);
+    const results = JSON.parse(raw.replace(/```json|```/g, '').trim());
     renderResults(Array.isArray(results) ? results : []);
-  } catch (e) {
-    document.getElementById('results-area').innerHTML =
-      `<div class="empty-state" style="color:var(--red);">Search failed. Please try again.</div>`;
+  } catch(e) {
+    document.getElementById('results-area').innerHTML = `<div class="empty-state" style="color:var(--red);">Search failed: ${escHtml(e.message)}</div>`;
     console.error(e);
   }
-
   document.getElementById('search-go-btn').disabled = false;
 }
 
 function renderResults(results) {
   const area = document.getElementById('results-area');
-  if (!results.length) {
-    area.innerHTML = `<div class="empty-state"><div class="empty-icon">🔎</div>No ${searchMode === 'impeach' ? 'contradictions' : 'results'} found in loaded documents.</div>`;
-    return;
-  }
+  if (!results.length) { area.innerHTML = `<div class="empty-state"><div class="empty-icon">🔎</div>No ${searchMode==='impeach'?'contradictions':'results'} found.</div>`; return; }
+  window._lastResults = results;
   area.innerHTML = results.map((r, i) => {
     const doc = documents.find(d => d.id === r.docId);
-    const thumbHtml = doc?.coverUrl
-      ? `<img class="result-thumb" src="${doc.coverUrl}" alt="">`
-      : '';
-    const labelHtml = searchMode === 'impeach' ? `<span class="result-label">Contradiction</span>` : '';
-    return `
-      <div class="result-card ${searchMode}" data-idx="${i}">
-        <div class="result-hdr">
-          <div class="result-hdr-left">
-            ${thumbHtml}
-            <div class="result-docname">${escHtml(r.docName)}</div>
-          </div>
-          <div class="result-hdr-right">
-            ${labelHtml}
-            <div class="result-cite">${escHtml(r.citation || '')}</div>
-            <button class="show-btn" id="show-btn-${i}" onclick="pushToDisplay(${i})" data-key="${escHtml(r.docId + r.citation)}">▶ Show</button>
-          </div>
+    const thumbHtml = doc?.coverUrl ? `<img class="result-thumb" src="${doc.coverUrl}" alt="" onclick="openPdfViewer('${r.docId}',${r.pageNum||1})">` : '';
+    return `<div class="result-card ${searchMode}">
+      <div class="result-hdr">
+        <div class="result-hdr-left">${thumbHtml}<div class="result-docname">${escHtml(r.docName)}</div></div>
+        <div class="result-hdr-right">
+          ${searchMode==='impeach'?'<span class="result-label">Contradiction</span>':''}
+          <div class="result-cite">${escHtml(r.citation||'')}</div>
+          <button class="show-btn" id="show-btn-${i}" data-key="${escHtml((r.docId||'')+(r.citation||''))}" onclick="pushToDisplay(${i})">▶ Show</button>
+          ${r.pageNum?`<button class="btn-sm" onclick="openPdfViewer('${r.docId}',${r.pageNum})">View Page</button>`:''}
         </div>
-        <div class="result-body">"${escHtml(r.passage)}"</div>
-        ${r.analysis ? `<div class="result-analysis">↳ ${escHtml(r.analysis)}</div>` : ''}
-      </div>`;
+      </div>
+      <div class="result-body">"${escHtml(r.passage)}"</div>
+      ${r.analysis?`<div class="result-analysis">↳ ${escHtml(r.analysis)}</div>`:''}
+    </div>`;
   }).join('');
-
-  // stash results on window for access by pushToDisplay
-  window._lastResults = results;
 }
 
 async function pushToDisplay(idx) {
-  const r = window._lastResults[idx];
-  if (!r) return;
+  const r = window._lastResults[idx]; if (!r) return;
   const btn = document.getElementById('show-btn-' + idx);
-  btn.textContent = 'Pushing…';
-  btn.disabled = true;
-
+  btn.textContent = 'Pushing…'; btn.disabled = true;
   const doc = documents.find(d => d.id === r.docId);
   let pageUrl = null;
   if (doc && r.pageNum && r.pageNum <= doc.numPages) {
-    try { pageUrl = await renderPage(doc.pdfDoc, r.pageNum, 2.0); } catch (_) {}
+    try { pageUrl = await renderPageToDataUrl(doc.pdfDoc, r.pageNum, 2.0); } catch(_) {}
   }
-
-  const payload = JSON.stringify({
-    docName: r.docName,
-    citation: r.citation,
-    passage: r.passage,
-    coverUrl: doc?.coverUrl || null,
-    pageUrl,
-    pushedAt: Date.now(),
-  });
-
-  localStorage.setItem(DISPLAY_STORAGE_KEY, payload);
-
-  // Mark as pushed
-  pushedKey = r.docId + r.citation;
+  localStorage.setItem(DISPLAY_KEY, JSON.stringify({ docName: r.docName, citation: r.citation, passage: r.passage, coverUrl: doc?.coverUrl || null, pageUrl, pushedAt: Date.now() }));
+  pushedKey = (r.docId||'') + (r.citation||'');
   document.querySelectorAll('.show-btn').forEach(b => {
-    if (b.dataset.key === pushedKey) {
-      b.textContent = '✓ On Display';
-      b.classList.add('pushed');
-      b.disabled = false;
-    } else {
-      b.textContent = '▶ Show';
-      b.classList.remove('pushed');
-      b.disabled = false;
-    }
+    if (b.dataset.key === pushedKey) { b.textContent = '✓ On Display'; b.classList.add('pushed'); b.disabled = false; }
+    else { b.textContent = '▶ Show'; b.classList.remove('pushed'); b.disabled = false; }
   });
 }
 
@@ -1016,197 +682,90 @@ function openDisplayTab() {
   window.open(window.location.href.split('#')[0] + '#display', '_blank');
   displayTabOpen = true;
   const btn = document.getElementById('display-tab-btn');
-  btn.textContent = '✓ Display Open';
-  btn.classList.add('opened');
+  btn.textContent = '✓ Display Open'; btn.classList.add('opened');
 }
 
-// Display tab polling
-let dvPhaseState = 'blank';
 let dvLastPushedAt = 0;
-
 function startDisplayPoll() {
   setInterval(() => {
-    const raw = localStorage.getItem(DISPLAY_STORAGE_KEY);
-    if (!raw) return;
+    const raw = localStorage.getItem(DISPLAY_KEY); if (!raw) return;
     try {
       const data = JSON.parse(raw);
-      if (data.pushedAt !== dvLastPushedAt) {
-        dvLastPushedAt = data.pushedAt;
-        window._dvData = data;
-        dvPhase('cover');
-      }
-    } catch (_) {}
+      if (data.pushedAt !== dvLastPushedAt) { dvLastPushedAt = data.pushedAt; window._dvData = data; dvPhase('cover'); }
+    } catch(_) {}
   }, 1000);
 }
 
 function dvPhase(phase) {
-  dvPhaseState = phase;
   const data = window._dvData;
-  document.getElementById('dv-cover-btn').className = 'dv-ctrl ' + (phase === 'cover' ? 'active' : 'inactive');
-  document.getElementById('dv-passage-btn').className = 'dv-ctrl ' + (phase === 'passage' ? 'active' : 'inactive');
+  document.getElementById('dv-cover-btn').className = 'dv-ctrl ' + (phase==='cover'?'active':'inactive');
+  document.getElementById('dv-passage-btn').className = 'dv-ctrl ' + (phase==='passage'?'active':'inactive');
   document.getElementById('dv-watermark').textContent = data ? data.docName : '';
-
   const content = document.getElementById('dv-content');
-
-  if (phase === 'blank' || !data) {
-    content.innerHTML = `<div class="dv-blank">Trial Cockpit</div>`;
-    return;
-  }
-
+  if (phase === 'blank' || !data) { content.innerHTML = `<div class="dv-blank">Trial Cockpit</div>`; return; }
   if (phase === 'cover') {
-    if (data.coverUrl) {
-      content.innerHTML = `
-        <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
-          <img class="dv-img" src="${data.coverUrl}" alt="Cover page">
-          <div class="dv-caption gray">COVER PAGE — ${escHtml(data.docName)}</div>
-        </div>`;
-    } else {
-      content.innerHTML = `<div class="dv-blank">${escHtml(data.docName)}</div>`;
-    }
+    content.innerHTML = data.coverUrl
+      ? `<div style="display:flex;flex-direction:column;align-items:center;gap:16px;"><img class="dv-img" src="${data.coverUrl}"><div class="dv-caption gray">COVER PAGE — ${escHtml(data.docName)}</div></div>`
+      : `<div class="dv-blank">${escHtml(data.docName)}</div>`;
     return;
   }
-
   if (phase === 'passage') {
-    if (data.pageUrl) {
-      content.innerHTML = `
-        <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
-          <img class="dv-img" src="${data.pageUrl}" alt="Impeachment page">
-          <div class="dv-caption red">${escHtml(data.citation)} — ${escHtml(data.docName)}</div>
-        </div>`;
-    } else {
-      content.innerHTML = `
-        <div class="dv-text-passage">
-          <div class="dv-text-cite">${escHtml(data.docName)} · ${escHtml(data.citation)}</div>
-          <div class="dv-text-quote">"${escHtml(data.passage)}"</div>
-        </div>`;
-    }
+    content.innerHTML = data.pageUrl
+      ? `<div style="display:flex;flex-direction:column;align-items:center;gap:16px;"><img class="dv-img" src="${data.pageUrl}"><div class="dv-caption red">${escHtml(data.citation)} — ${escHtml(data.docName)}</div></div>`
+      : `<div class="dv-text-passage"><div class="dv-text-cite">${escHtml(data.docName)} · ${escHtml(data.citation)}</div><div class="dv-text-quote">"${escHtml(data.passage)}"</div></div>`;
   }
 }
 
 // ── Render ──
-function renderAll() {
-  renderSidebar();
-  renderSetup();
-  updateCaseLabel();
-  const wrap = document.getElementById('enter-trial-wrap');
-  if (wrap) wrap.style.display = witnesses.length ? 'block' : 'none';
-}
+function renderAll() { renderSidebar(); renderSetup(); updateCaseLabel(); document.getElementById('enter-trial-wrap').style.display = witnesses.length ? 'block' : 'none'; }
+
+function getBadgeClass(type) { return {'Deposition':'dep','Police/Accident Report':'pol','Exhibit/Photo':'exh','Expert Report':'exp','Other':'oth'}[type]||'oth'; }
 
 function renderSidebar() {
-  // Witnesses
-  const wl = document.getElementById('witness-list');
-  wl.innerHTML = witnesses.map(w =>
-    `<button class="sb-witness ${activeWitnessId === w.id ? 'active' : ''}" onclick="selectWitness('${w.id}')">
-      <div class="sb-dot"></div>${escHtml(w.name)}
-    </button>`
+  document.getElementById('witness-list').innerHTML = witnesses.map(w =>
+    `<button class="sb-witness ${activeWitnessId===w.id?'active':''}" onclick="selectWitness('${w.id}')"><div class="sb-dot"></div>${escHtml(w.name)}</button>`
   ).join('');
-
-  // Docs
   document.getElementById('sb-doc-count').textContent = documents.length;
-  const dl = document.getElementById('sb-doc-list');
-  dl.innerHTML = documents.map(d =>
-    `<div class="sb-doc-item" onclick="viewDoc('${d.id}')">· ${escHtml(d.name)}</div>`
+  document.getElementById('sb-doc-list').innerHTML = documents.map(d =>
+    `<div class="sb-doc-item" onclick="openPdfViewer('${d.id}',1)">· ${escHtml(d.name)}</div>`
   ).join('');
-
-  // Warn if no docs in trial search
   document.getElementById('search-warn').style.display = documents.length ? 'none' : 'block';
 }
 
 function renderSetup() {
-  // Witness count
   document.getElementById('witness-count').textContent = witnesses.length;
   document.getElementById('doc-count-setup').textContent = documents.length;
-
-  // Witness list in setup card
-  const wsl = document.getElementById('witness-setup-list');
-  if (!witnesses.length) {
-    wsl.innerHTML = `<div style="color:var(--text-faint);font-size:13px;margin-bottom:10px;">No witnesses added.</div>`;
-  } else {
-    wsl.innerHTML = witnesses.map(w =>
-      `<div class="doc-row">
-        <div><div class="doc-name">${escHtml(w.name)}</div><div class="doc-meta">${escHtml(w.role||'—')}</div></div>
-        <button class="btn-danger" onclick="removeWitness('${w.id}')">Remove</button>
-      </div>`
-    ).join('');
-  }
-
-  // Doc list in setup card
-  const dsl = document.getElementById('doc-setup-list');
-  if (!documents.length) {
-    dsl.innerHTML = `<div style="color:var(--text-faint);font-size:13px;margin-bottom:10px;">No documents uploaded. Use the sidebar to upload PDFs.</div>`;
-  } else {
-    dsl.innerHTML = documents.map(d => {
-      const wName = witnesses.find(w => w.id === d.witnessId)?.name || 'All witnesses';
-      const badgeClass = { 'Deposition':'dep','Police/Accident Report':'pol','Exhibit/Photo':'exh','Expert Report':'exp','Other':'oth' }[d.type] || 'oth';
-      return `<div class="doc-row">
-        <div class="doc-row-left">
-          <img class="doc-thumb" src="${d.coverUrl}" alt="Cover">
-          <div>
-            <div class="doc-name">${escHtml(d.name)}</div>
-            <div class="doc-meta">${d.numPages} pages · ${escHtml(wName)}</div>
-          </div>
-        </div>
-        <div class="doc-row-right">
-          <span class="badge badge-${badgeClass}">${escHtml(d.type)}</span>
-          <button class="btn-sm" onclick="viewDoc('${d.id}')">View</button>
-          <button class="btn-danger" onclick="removeDoc('${d.id}')">Remove</button>
-        </div>
-      </div>`;
-    }).join('');
-  }
+  document.getElementById('witness-setup-list').innerHTML = witnesses.length
+    ? witnesses.map(w => `<div class="doc-row"><div><div class="doc-name">${escHtml(w.name)}</div><div class="doc-meta">${escHtml(w.role||'—')}</div></div><button class="btn-danger" onclick="removeWitness('${w.id}')">Remove</button></div>`).join('')
+    : `<div style="color:var(--text-faint);font-size:13px;margin-bottom:10px;">No witnesses added.</div>`;
+  document.getElementById('doc-setup-list').innerHTML = documents.length
+    ? documents.map(d => {
+        const wName = witnesses.find(w=>w.id===d.witnessId)?.name||'All witnesses';
+        const bc = getBadgeClass(d.type);
+        return `<div class="doc-row"><div class="doc-row-left"><img class="doc-thumb" src="${d.coverUrl}" alt="Cover" onclick="openPdfViewer('${d.id}',1)"><div><div class="doc-name">${escHtml(d.name)}</div><div class="doc-meta">${d.numPages} pages · ${escHtml(wName)}</div></div></div><div class="doc-row-right"><span class="badge badge-${bc}">${escHtml(d.type)}</span><button class="btn-sm" onclick="openPdfViewer('${d.id}',1)">View</button><button class="btn-danger" onclick="removeDoc('${d.id}')">Remove</button></div></div>`;
+      }).join('')
+    : `<div style="color:var(--text-faint);font-size:13px;margin-bottom:10px;">No documents uploaded.</div>`;
 }
 
 function renderDocsBrowse() {
   const list = document.getElementById('docs-browse-list');
-  const empty = document.getElementById('docs-empty');
-  if (!documents.length) { empty.style.display = 'block'; list.innerHTML = ''; return; }
-  empty.style.display = 'none';
+  document.getElementById('docs-empty').style.display = documents.length ? 'none' : 'block';
   list.innerHTML = documents.map(d => {
-    const badgeClass = { 'Deposition':'dep','Police/Accident Report':'pol','Exhibit/Photo':'exh','Expert Report':'exp','Other':'oth' }[d.type] || 'oth';
-    return `<button class="doc-browse-btn" onclick="viewDoc('${d.id}')">
-      <span class="badge badge-${badgeClass}">${escHtml(d.type)}</span>
-      <span style="flex:1;">${escHtml(d.name)}</span>
-      <span style="font-size:11px;color:var(--text-faint);">${d.numPages} pp</span>
-    </button>`;
+    const bc = getBadgeClass(d.type);
+    return `<button class="doc-browse-btn" onclick="openPdfViewer('${d.id}',1)"><span class="badge badge-${bc}">${escHtml(d.type)}</span><span style="flex:1;">${escHtml(d.name)}</span><span style="font-size:11px;color:var(--text-faint);">${d.numPages} pp</span></button>`;
   }).join('');
 }
 
-function viewDoc(id) {
-  const d = documents.find(x => x.id === id);
-  if (!d) return;
-  const wName = witnesses.find(w => w.id === d.witnessId)?.name;
-  const badgeClass = { 'Deposition':'dep','Police/Accident Report':'pol','Exhibit/Photo':'exh','Expert Report':'exp','Other':'oth' }[d.type] || 'oth';
-  document.getElementById('docview-title').textContent = d.name;
-  document.getElementById('docview-meta').innerHTML =
-    `<span class="badge badge-${badgeClass}">${escHtml(d.type)}</span>` +
-    (wName ? `<span style="font-size:11px;color:var(--text-faint);">${escHtml(wName)}</span>` : '') +
-    `<span style="font-size:11px;color:var(--text-faint);font-family:'IBM Plex Mono',monospace;">${d.numPages} pages</span>`;
-  document.getElementById('docview-text').textContent = d.text;
-  openModal('docview-modal');
-}
-
 function updateCaseLabel() {
-  const name = document.getElementById('case-name')?.value || '';
-  const num  = document.getElementById('case-number')?.value || '';
-  document.getElementById('tb-case-label').textContent = name + (num ? ' · ' + num : '');
+  const n = document.getElementById('case-name')?.value||'';
+  const num = document.getElementById('case-number')?.value||'';
+  document.getElementById('tb-case-label').textContent = n + (num?' · '+num:'');
 }
 
-// ── Modal helpers ──
-function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-function closeModal(id, evt) {
-  if (evt && evt.target !== document.getElementById(id)) return;
-  document.getElementById(id).style.display = 'none';
-}
-
-// ── Utility ──
-function escHtml(s) {
-  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-// Save outline on unload
-window.addEventListener('beforeunload', () => {
-  if (activeWitnessId) outlines[activeWitnessId] = document.getElementById('outline-ta').value;
-});
+function openModal(id) { document.getElementById(id).style.display='flex'; }
+function closeModal(id,evt) { if(evt&&evt.target!==document.getElementById(id))return; document.getElementById(id).style.display='none'; }
+function escHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+window.addEventListener('beforeunload',()=>{ if(activeWitnessId) outlines[activeWitnessId]=document.getElementById('outline-ta').value; });
 </script>
 </body>
 </html>
