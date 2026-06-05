@@ -293,7 +293,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
     </div>
     <div class="modal-foot">
       <button class="btn-g" onclick="closeM('wmodal')">Cancel</button>
-      <button class="btn-p" onclick="addWitness()">Add</button>
+      <button class="btn-p" onclick="event.stopPropagation();addWitness()">Add</button>
     </div>
   </div>
 </div>
@@ -318,7 +318,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
     </div>
     <div class="modal-foot">
       <button class="btn-g" onclick="closeM('dmodal');pendingPdf=null;">Cancel</button>
-      <button class="btn-p" onclick="confirmDoc()">Add Document</button>
+      <button class="btn-p" onclick="event.stopPropagation();confirmDoc()">Add Document</button>
     </div>
   </div>
 </div>
@@ -622,7 +622,7 @@ function updateCase() {
 
 function openModal(id){document.getElementById(id).style.display='flex';}
 function closeM(id){document.getElementById(id).style.display='none';}
-function closeMBg(id,e){if(e.target===document.getElementById(id))closeM(id);}
+function closeMBg(id,e){if(e.target===document.getElementById(id)&&e.target.classList.contains("modal-bg"))closeM(id);}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 window.addEventListener('beforeunload',()=>{if(activeWid)outlines[activeWid]=document.getElementById('outline-ta').value;});
 
