@@ -44,19 +44,19 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 #body{display:flex;flex:1;overflow:hidden;}
 
 /* CASE PANEL */
-#case-panel{width:190px;background:var(--bg3);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;}
+#case-panel{width:185px;background:var(--bg3);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;}
 .cp-label{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.15em;padding:12px 12px 6px;}
-.case-btn{display:flex;align-items:center;gap:7px;width:100%;background:none;border:none;color:var(--text-dim);font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:7px 12px;cursor:pointer;text-align:left;border-left:2px solid transparent;}
+.case-btn{display:flex;align-items:center;width:100%;background:none;border:none;color:var(--text-dim);font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:7px 12px;cursor:pointer;text-align:left;border-left:2px solid transparent;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
 .case-btn:hover{background:#1a2235;color:var(--text);}
 .case-btn.sel{background:#1a2235;color:var(--gold);border-left-color:var(--gold);}
 .cp-add{display:flex;align-items:center;gap:5px;width:calc(100% - 24px);margin:6px 12px;background:none;border:1px dashed var(--border2);color:var(--text-faint);font-family:'IBM Plex Sans',sans-serif;font-size:11px;padding:5px 8px;border-radius:4px;cursor:pointer;}
 .cp-add:hover{border-color:var(--gold-mid);color:var(--gold);}
 
 /* SIDEBAR */
-#sidebar{width:200px;background:var(--bg);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;}
+#sidebar{width:195px;background:var(--bg);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;}
 .sb-section{padding:12px 12px 6px;}
 .sb-label{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.15em;margin-bottom:7px;}
-.sb-witness-btn{display:flex;align-items:center;gap:7px;width:100%;background:none;border:none;color:var(--text-dim);font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:6px 8px;border-radius:4px;cursor:pointer;text-align:left;margin-bottom:2px;}
+.sb-witness-btn{display:flex;align-items:center;gap:7px;width:100%;background:none;border:none;color:var(--text-dim);font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:6px 8px;border-radius:4px;cursor:pointer;text-align:left;margin-bottom:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
 .sb-witness-btn:hover{background:#1a2235;color:var(--text);}
 .sb-witness-btn.sel{background:#1a2235;color:var(--gold);}
 .sb-dot{width:6px;height:6px;border-radius:50%;background:var(--text-faint);flex-shrink:0;}
@@ -80,22 +80,45 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 #no-case-view{flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--text-faint);}
 .nc-icon{font-size:40px;opacity:.2;}
 .nc-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--text-dim);}
-.nc-sub{font-size:13px;}
 
-/* TRIAL */
-#trial-view{flex-direction:row;}
-#outline-panel{width:240px;border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden;}
-.w-header{padding:8px 12px;background:var(--bg3);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:7px;flex-shrink:0;}
-.w-header-name{font-family:'Playfair Display',serif;font-size:13px;color:var(--text);}
+/* TRIAL - full column layout */
+#trial-view{flex-direction:column;}
+
+/* Witness header bar */
+.w-header{padding:8px 16px;background:var(--bg3);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.w-header-name{font-family:'Playfair Display',serif;font-size:14px;color:var(--text);}
 .w-header-role{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text-faint);text-transform:uppercase;margin-left:auto;}
-.panel-header{padding:8px 12px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
-.panel-title{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;}
-#outline-textarea{flex:1;background:transparent;border:none;color:#c8d0dc;font-family:'IBM Plex Sans',sans-serif;font-size:12px;line-height:1.7;padding:12px 14px;outline:none;resize:none;}
 
-/* CONTENT */
+/* Main tabs */
+.main-tab-bar{display:flex;border-bottom:1px solid var(--border);background:var(--bg2);flex-shrink:0;align-items:center;}
+.main-tab{background:none;border:none;border-bottom:2px solid transparent;color:var(--text-dim);font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:10px 18px;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;margin-bottom:-1px;white-space:nowrap;}
+.main-tab:hover{color:var(--text);}
+.main-tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab-spacer{flex:1;}
+.ref-insert-btn{background:var(--gold-dim);border:none;border-left:1px solid var(--border);color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:10px 14px;cursor:pointer;white-space:nowrap;}
+.ref-insert-btn:hover{background:var(--gold-mid);}
+.outline-save-btn{background:none;border:none;border-left:1px solid var(--border);color:var(--text-faint);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:10px 12px;cursor:pointer;white-space:nowrap;}
+.outline-save-btn:hover{color:var(--text);}
+
+/* OUTLINE TAB */
+#outline-tab{flex:1;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);}
+#outline-edit{flex:1;background:var(--bg);border:none;color:#e0dbd0;font-family:'IBM Plex Sans',sans-serif;font-size:17px;line-height:1.85;padding:26px 32px;outline:none;resize:none;width:100%;display:block;}
+#outline-rendered{flex:1;overflow-y:auto;padding:26px 32px;display:none;cursor:text;background:var(--bg);}
+.o-topic{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold);margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border2);}
+.o-topic:first-child{margin-top:0;}
+.o-q{margin:8px 0 8px 4px;color:#e0dbd0;font-size:17px;line-height:1.75;}
+.o-q-label{color:var(--text-faint);font-family:'IBM Plex Mono',monospace;font-size:13px;margin-right:6px;}
+.o-plain{margin:5px 0;color:#b8c0cc;font-size:16px;line-height:1.7;}
+.o-ref{display:inline-block;background:var(--blue);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:12px;padding:2px 8px;border-radius:3px;cursor:pointer;margin:0 3px;vertical-align:middle;text-decoration:none;}
+.o-ref:hover{background:#4a7cce;}
+
+/* EVIDENCE TAB */
+#evidence-tab{flex:1;overflow:hidden;display:none;flex-direction:column;}
 #content-panel{flex:1;display:flex;flex-direction:column;overflow:hidden;background:#111;}
 #content-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--text-faint);font-size:13px;}
 .empty-icon{font-size:36px;opacity:.2;}
+
+/* TOOLBAR */
 .content-toolbar{padding:7px 12px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;}
 .content-title{font-family:'Playfair Display',serif;font-size:13px;color:var(--text);flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:80px;}
 .nav-btn{background:var(--bg3);border:1px solid var(--border2);color:var(--text-dim);font-family:'IBM Plex Mono',monospace;font-size:13px;padding:3px 9px;border-radius:4px;cursor:pointer;line-height:1;}
@@ -109,16 +132,16 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 #pdf-search-input::placeholder{color:var(--text-faint);}
 .search-btn{background:var(--bg2);border:1px solid var(--border2);color:var(--text-dim);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:4px 9px;border-radius:4px;cursor:pointer;white-space:nowrap;}
 #search-result-label{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-faint);white-space:nowrap;}
-.push-btn-cover{background:var(--gold-dim);border:1px solid var(--gold-mid);color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 9px;border-radius:4px;cursor:pointer;white-space:nowrap;}
-.push-btn-page{background:#c0392b22;border:1px solid #c0392b55;color:var(--red);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 9px;border-radius:4px;cursor:pointer;white-space:nowrap;}
-.push-btn-green{background:#81c78422;border:1px solid #81c78455;color:var(--green);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 9px;border-radius:4px;cursor:pointer;white-space:nowrap;}
-.push-btn-blue{background:#5b8cde22;border:1px solid #5b8cde55;color:var(--blue);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 9px;border-radius:4px;cursor:pointer;white-space:nowrap;}
-.push-btn-clear{background:none;border:1px solid var(--border2);color:var(--text-faint);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 9px;border-radius:4px;cursor:pointer;white-space:nowrap;}
-.push-btn-cover:disabled,.push-btn-page:disabled{opacity:.3;cursor:not-allowed;}
+.push-cover{background:var(--gold-dim);border:1px solid var(--gold-mid);color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 9px;border-radius:4px;cursor:pointer;white-space:nowrap;}
+.push-page{background:#c0392b22;border:1px solid #c0392b55;color:var(--red);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 9px;border-radius:4px;cursor:pointer;white-space:nowrap;}
+.push-green{background:#81c78422;border:1px solid #81c78455;color:var(--green);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 9px;border-radius:4px;cursor:pointer;white-space:nowrap;}
+.push-blue{background:#5b8cde22;border:1px solid #5b8cde55;color:var(--blue);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 9px;border-radius:4px;cursor:pointer;white-space:nowrap;}
+.push-clear{background:none;border:1px solid var(--border2);color:var(--text-faint);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 9px;border-radius:4px;cursor:pointer;white-space:nowrap;}
+.push-cover:disabled,.push-page:disabled{opacity:.3;cursor:not-allowed;}
 #canvas-wrap{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:16px;background:#1a1a1a;}
 #main-canvas{display:block;box-shadow:0 2px 20px rgba(0,0,0,.5);}
 #photo-wrap{flex:1;overflow:auto;display:flex;justify-content:center;align-items:center;padding:16px;background:#111;}
-#photo-img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 2px 20px rgba(0,0,0,.4);}
+#photo-img{max-width:100%;max-height:100%;object-fit:contain;}
 #video-wrap{flex:1;position:relative;background:#000;overflow:hidden;}
 #video-frame{position:absolute;top:0;left:0;width:100%;height:100%;border:none;}
 
@@ -131,11 +154,11 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 .modal-close-x{background:none;border:none;color:var(--text-faint);font-size:18px;cursor:pointer;line-height:1;padding:0;}
 .modal-content{padding:18px;overflow-y:auto;flex:1;}
 .modal-footer{padding:12px 18px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;flex-shrink:0;}
-.field-label{font-size:10px;color:var(--text-faint);margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em;}
-.field-input{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:7px 9px;border-radius:4px;outline:none;margin-bottom:10px;}
-.field-input:focus{border-color:var(--gold-mid);}
-.field-select{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:7px 9px;border-radius:4px;outline:none;margin-bottom:10px;}
-.hint-text{font-size:10px;color:var(--text-faint);margin-top:3px;line-height:1.5;}
+.fl{font-size:10px;color:var(--text-faint);margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em;}
+.fi{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:7px 9px;border-radius:4px;outline:none;margin-bottom:10px;}
+.fi:focus{border-color:var(--gold-mid);}
+.fsel{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:7px 9px;border-radius:4px;outline:none;margin-bottom:10px;}
+.hint{font-size:10px;color:var(--text-faint);margin-top:3px;line-height:1.5;}
 .row-flex{display:flex;gap:10px;}
 .flex-1{flex:1;}
 .btn-gold{background:var(--gold);color:var(--bg);border:none;font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:12px;padding:7px 16px;border-radius:4px;cursor:pointer;}
@@ -149,32 +172,29 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 .type-opt-icon{font-size:20px;display:block;margin-bottom:4px;}
 .type-opt-label{font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);}
 .type-opt.sel .type-opt-label{color:var(--gold);}
-.upload-zone{border:2px dashed var(--border2);border-radius:5px;padding:24px;text-align:center;cursor:pointer;margin-bottom:12px;transition:border-color .15s,background .15s;}
-.upload-zone:hover,.upload-zone.drag-over{border-color:var(--gold);background:var(--gold-dim);}
-.badge{font-family:'IBM Plex Mono',monospace;font-size:8px;text-transform:uppercase;padding:2px 5px;border-radius:2px;border:1px solid;}
-.b-pdf{color:#5b8cde;border-color:#5b8cde44;background:#5b8cde11;}
-.b-photo{color:#81c784;border-color:#81c78444;background:#81c78411;}
-.b-video{color:#ffb74d;border-color:#ffb74d44;background:#ffb74d11;}
+.upload-zone{border:2px dashed var(--border2);border-radius:5px;padding:22px;text-align:center;cursor:pointer;margin-bottom:12px;transition:border-color .15s,background .15s;}
+.upload-zone.drag-over,.upload-zone:hover{border-color:var(--gold);background:var(--gold-dim);}
+
+/* STATUS */
 .status-bar{padding:4px 14px;background:var(--bg3);border-top:1px solid var(--border);font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-faint);flex-shrink:0;display:flex;align-items:center;gap:8px;}
 .status-dot{width:5px;height:5px;border-radius:50%;background:var(--green);}
-.status-dot.loading{background:var(--gold);animation:pulse 1s infinite;}
+.status-dot.busy{background:var(--gold);animation:pulse 1s infinite;}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.spinner{width:16px;height:16px;border:2px solid var(--border2);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;display:inline-block;vertical-align:middle;}
+.spinner{width:14px;height:14px;border:2px solid var(--border2);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;display:inline-block;vertical-align:middle;margin-right:4px;}
 
 /* DISPLAY */
 #display-screen{display:none;position:fixed;inset:0;background:#000;flex-direction:column;align-items:center;justify-content:center;}
 #display-screen.visible{display:flex;}
 #display-screen.white{background:#fff;}
-.dv-watermark{position:absolute;top:18px;left:26px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#777;text-transform:uppercase;letter-spacing:.12em;z-index:2;}
-.dv-image{max-height:84vh;max-width:92vw;object-fit:contain;}
-.dv-image.shadowed{box-shadow:0 4px 40px rgba(0,0,0,.12);border:1px solid #e8e8e8;}
-.dv-caption{margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;}
-.dv-caption.gray{color:#999;}
-.dv-caption.red{color:#c0392b;font-weight:600;}
-.dv-blank-text{color:#555;font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.2em;text-transform:uppercase;}
-#dv-video-frame{position:fixed;inset:0;border:none;display:none;width:100%;height:100%;}
-.dv-controls{position:fixed;bottom:16px;right:20px;display:flex;gap:7px;z-index:10;}
+.dv-mark{position:absolute;top:18px;left:26px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#777;text-transform:uppercase;letter-spacing:.12em;z-index:2;}
+.dv-img{max-height:84vh;max-width:92vw;object-fit:contain;}
+.dv-img.sh{box-shadow:0 4px 40px rgba(0,0,0,.12);border:1px solid #e8e8e8;}
+.dv-cap{margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;}
+.dv-cap.gray{color:#999;}.dv-cap.red{color:#c0392b;font-weight:600;}
+.dv-blank{color:#555;font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.2em;text-transform:uppercase;}
+#dv-vframe{position:fixed;inset:0;border:none;display:none;width:100%;height:100%;}
+.dv-ctrls{position:fixed;bottom:16px;right:20px;display:flex;gap:7px;z-index:10;}
 .dv-ctrl{font-family:'IBM Plex Mono',monospace;font-size:10px;padding:5px 12px;border-radius:4px;cursor:pointer;text-transform:uppercase;letter-spacing:.08em;border:1px solid;}
 .dv-ctrl.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a;}
 .dv-ctrl.off{background:rgba(240,240,240,.9);color:#555;border-color:#ccc;}
@@ -194,13 +214,13 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 
 <!-- DISPLAY -->
 <div id="display-screen">
-  <div class="dv-watermark" id="dv-label"></div>
+  <div class="dv-mark" id="dv-label"></div>
   <div id="dv-content"></div>
-  <iframe id="dv-video-frame" allowfullscreen allow="autoplay"></iframe>
-  <div class="dv-controls">
+  <iframe id="dv-vframe" allowfullscreen allow="autoplay"></iframe>
+  <div class="dv-ctrls">
     <button class="dv-ctrl off" id="dv-btn-cover">Cover</button>
     <button class="dv-ctrl off" id="dv-btn-main">Page / Photo</button>
-    <button class="dv-ctrl off" id="dv-btn-video">▶ Video</button>
+    <button class="dv-ctrl off" id="dv-btn-video">Video</button>
     <button class="dv-ctrl clr" id="dv-btn-clear">Clear</button>
   </div>
 </div>
@@ -212,11 +232,10 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
     <div class="tb-case" id="case-label"></div>
     <div style="display:flex;gap:5px;">
       <button class="tb-btn disp" id="display-tab-btn">Open Display Tab</button>
-      <button class="tb-btn active" id="btn-nav-trial">Trial</button>
     </div>
   </div>
-
   <div id="body">
+
     <!-- CASE PANEL -->
     <div id="case-panel">
       <div class="cp-label">Cases</div>
@@ -243,89 +262,101 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
     <div class="view visible" id="no-case-view">
       <div class="nc-icon">⚖</div>
       <div class="nc-title">No Case Selected</div>
-      <div class="nc-sub">Create or select a case to begin.</div>
+      <div style="font-size:13px;color:var(--text-faint);">Create or select a case to begin.</div>
     </div>
 
     <!-- TRIAL VIEW -->
     <div class="view" id="trial-view">
-      <div id="outline-panel">
-        <div class="w-header" id="witness-header" style="display:none;">
-          <div style="width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
-          <div class="w-header-name" id="witness-header-name"></div>
-          <div class="w-header-role" id="witness-header-role"></div>
-        </div>
-        <div class="panel-header">
-          <div class="panel-title">Exam Outline</div>
-          <button class="btn-small" id="btn-save-outline" style="font-size:9px;padding:2px 6px;">Save</button>
-        </div>
-        <textarea id="outline-textarea" placeholder="Type your exam outline here…&#10;&#10;← → arrow keys flip PDF pages."></textarea>
+
+      <!-- Witness header -->
+      <div class="w-header" id="witness-header" style="display:none;">
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
+        <div class="w-header-name" id="witness-header-name"></div>
+        <div class="w-header-role" id="witness-header-role"></div>
       </div>
 
-      <div id="content-panel">
-        <div id="content-empty">
-          <div class="empty-icon">📁</div>
-          <div>Select evidence from the sidebar</div>
-        </div>
-        <!-- PDF -->
-        <div id="pdf-viewer" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
-          <div class="content-toolbar">
-            <div class="content-title" id="pdf-title">—</div>
-            <button class="nav-btn" id="btn-prev">←</button>
-            <input id="page-num-input" type="number" min="1" value="1">
-            <div class="page-of" id="page-of">/ —</div>
-            <button class="nav-btn" id="btn-next">→</button>
-            <button class="push-btn-cover" id="btn-push-cover" disabled>▶ Cover</button>
-            <button class="push-btn-page" id="btn-push-page" disabled>▶ Page</button>
-            <button class="push-btn-clear" id="btn-clear-pdf">Clear</button>
+      <!-- Tab bar -->
+      <div class="main-tab-bar">
+        <button class="main-tab active" id="tab-outline">📋 Outline</button>
+        <button class="main-tab" id="tab-evidence">📁 Evidence</button>
+        <div class="tab-spacer"></div>
+        <button class="ref-insert-btn" id="btn-insert-ref">+ Reference</button>
+        <button class="outline-save-btn" id="btn-save-outline">Save</button>
+      </div>
+
+      <!-- OUTLINE TAB -->
+      <div id="outline-tab" style="flex:1;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);">
+        <textarea id="outline-edit" placeholder="## Topic / Section&#10;Q: Your question here&#10;Q: Follow-up question [Doc Name p.42]&#10;&#10;## Next Topic&#10;Q: Another question&#10;&#10;Tap + Reference to insert a tappable document link."></textarea>
+        <div id="outline-rendered" style="flex:1;overflow-y:auto;padding:26px 32px;display:none;cursor:text;background:var(--bg);"></div>
+      </div>
+
+      <!-- EVIDENCE TAB -->
+      <div id="evidence-tab" style="flex:1;overflow:hidden;display:none;flex-direction:column;">
+        <div id="content-panel">
+          <div id="content-empty">
+            <div class="empty-icon">📁</div>
+            <div>Select evidence from the sidebar</div>
           </div>
-          <div id="pdf-search-bar">
-            <input id="pdf-search-input" placeholder="Search this deposition…" type="text">
-            <button class="search-btn" id="btn-pdf-search">Find</button>
-            <button class="search-btn" id="btn-search-prev">↑</button>
-            <button class="search-btn" id="btn-search-next">↓</button>
-            <div id="search-result-label"></div>
+          <!-- PDF -->
+          <div id="pdf-viewer" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+            <div class="content-toolbar">
+              <div class="content-title" id="pdf-title">—</div>
+              <button class="nav-btn" id="btn-prev">←</button>
+              <input id="page-num-input" type="number" min="1" value="1">
+              <div class="page-of" id="page-of">/ —</div>
+              <button class="nav-btn" id="btn-next">→</button>
+              <button class="push-cover" id="btn-push-cover" disabled>▶ Cover</button>
+              <button class="push-page" id="btn-push-page" disabled>▶ Page</button>
+              <button class="push-clear" id="btn-clear-pdf">Clear</button>
+            </div>
+            <div id="pdf-search-bar">
+              <input id="pdf-search-input" placeholder="Search this deposition…" type="text">
+              <button class="search-btn" id="btn-pdf-search">Find</button>
+              <button class="search-btn" id="btn-search-prev">↑</button>
+              <button class="search-btn" id="btn-search-next">↓</button>
+              <div id="search-result-label"></div>
+            </div>
+            <div id="canvas-wrap"><canvas id="main-canvas"></canvas></div>
           </div>
-          <div id="canvas-wrap"><canvas id="main-canvas"></canvas></div>
-        </div>
-        <!-- Photo -->
-        <div id="photo-viewer" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
-          <div class="content-toolbar">
-            <div class="content-title" id="photo-title">—</div>
-            <button class="push-btn-green" id="btn-push-photo">▶ Show</button>
-            <button class="push-btn-clear" id="btn-clear-photo">Clear</button>
+          <!-- Photo -->
+          <div id="photo-viewer" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+            <div class="content-toolbar">
+              <div class="content-title" id="photo-title">—</div>
+              <button class="push-green" id="btn-push-photo">▶ Show</button>
+              <button class="push-clear" id="btn-clear-photo">Clear</button>
+            </div>
+            <div id="photo-wrap"><img id="photo-img" src="" alt=""></div>
           </div>
-          <div id="photo-wrap"><img id="photo-img" src="" alt=""></div>
-        </div>
-        <!-- Video -->
-        <div id="video-viewer" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
-          <div class="content-toolbar">
-            <div class="content-title" id="video-title">—</div>
-            <button class="push-btn-blue" id="btn-push-video">▶ Send to Display</button>
-            <button class="push-btn-clear" id="btn-clear-video">Clear</button>
+          <!-- Video -->
+          <div id="video-viewer" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+            <div class="content-toolbar">
+              <div class="content-title" id="video-title">—</div>
+              <button class="push-blue" id="btn-push-video">▶ Send to Display</button>
+              <button class="push-clear" id="btn-clear-video">Clear</button>
+            </div>
+            <div id="video-wrap"><iframe id="video-frame" allowfullscreen allow="autoplay"></iframe></div>
           </div>
-          <div id="video-wrap"><iframe id="video-frame" allowfullscreen allow="autoplay"></iframe></div>
         </div>
       </div>
-    </div>
-  </div>
+
+    </div><!-- /trial-view -->
+  </div><!-- /body -->
   <div class="status-bar">
     <div class="status-dot" id="status-dot"></div>
-    <div id="status-text">Connected</div>
+    <div id="status-text">Connecting…</div>
   </div>
-</div>
+</div><!-- /app -->
 
 <!-- MODALS -->
 <div id="modal-overlay">
-  <!-- Case modal -->
+
+  <!-- Case -->
   <div class="modal-box" id="case-modal" style="display:none;">
     <div class="modal-head"><div class="modal-head-title">New Case</div><button class="modal-close-x" id="close-case-modal">✕</button></div>
     <div class="modal-content">
-      <div class="field-label">Case Name</div>
-      <input class="field-input" id="input-case-name" placeholder="Miranda v. First Transit">
-      <div class="field-label">Docket Number</div>
-      <input class="field-input" id="input-case-docket" placeholder="2024-CV-00412">
-      <div class="field-label">Court</div>
-      <input class="field-input" id="input-case-court" placeholder="Norfolk Superior Court">
+      <div class="fl">Case Name</div><input class="fi" id="input-case-name" placeholder="Miranda v. First Transit">
+      <div class="fl">Docket Number</div><input class="fi" id="input-case-docket" placeholder="2024-CV-00412">
+      <div class="fl">Court</div><input class="fi" id="input-case-court" placeholder="Norfolk Superior Court">
     </div>
     <div class="modal-footer">
       <button class="btn-ghost" id="cancel-case-modal">Cancel</button>
@@ -333,14 +364,12 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
     </div>
   </div>
 
-  <!-- Witness modal -->
+  <!-- Witness -->
   <div class="modal-box" id="witness-modal" style="display:none;">
     <div class="modal-head"><div class="modal-head-title">Add Witness</div><button class="modal-close-x" id="close-witness-modal">✕</button></div>
     <div class="modal-content">
-      <div class="field-label">Full Name</div>
-      <input class="field-input" id="input-witness-name" placeholder="John Smith">
-      <div class="field-label">Role / Description</div>
-      <input class="field-input" id="input-witness-role" placeholder="Defendant, eyewitness, treating physician…">
+      <div class="fl">Full Name</div><input class="fi" id="input-witness-name" placeholder="John Smith">
+      <div class="fl">Role / Description</div><input class="fi" id="input-witness-role" placeholder="Defendant, eyewitness, treating physician…">
     </div>
     <div class="modal-footer">
       <button class="btn-ghost" id="cancel-witness-modal">Cancel</button>
@@ -348,94 +377,91 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
     </div>
   </div>
 
-  <!-- Evidence modal -->
+  <!-- Evidence -->
   <div class="modal-box" id="evidence-modal" style="display:none;">
     <div class="modal-head"><div class="modal-head-title">Add Evidence</div><button class="modal-close-x" id="close-evidence-modal">✕</button></div>
     <div class="modal-content">
-      <div class="field-label" style="margin-bottom:8px;">What are you adding?</div>
+      <div class="fl" style="margin-bottom:8px;">What are you adding?</div>
       <div class="type-picker">
         <div class="type-opt sel" data-type="pdf"><span class="type-opt-icon">📄</span><span class="type-opt-label">PDF</span></div>
         <div class="type-opt" data-type="photo"><span class="type-opt-icon">🖼</span><span class="type-opt-label">Photo</span></div>
         <div class="type-opt" data-type="video"><span class="type-opt-icon">▶</span><span class="type-opt-label">Video</span></div>
       </div>
-      <!-- PDF -->
       <div id="ev-pdf-fields">
         <div class="upload-zone" id="ev-pdf-zone">
-          <div style="font-size:24px;margin-bottom:6px;">📄</div>
+          <div style="font-size:22px;margin-bottom:6px;">📄</div>
           <div style="font-size:12px;color:var(--text-dim);">Click or drag a PDF here</div>
           <input type="file" accept=".pdf" id="pdf-file-input" style="display:none">
         </div>
         <div id="ev-pdf-preview" style="display:none;">
           <div class="row-flex" style="margin-bottom:10px;">
-            <img id="doc-modal-thumb" src="" alt="" style="height:60px;width:44px;object-fit:cover;border:1px solid var(--border);border-radius:2px;flex-shrink:0;">
+            <img id="doc-thumb" src="" alt="" style="height:58px;width:42px;object-fit:cover;border:1px solid var(--border);border-radius:2px;flex-shrink:0;">
             <div class="flex-1">
-              <div class="field-label">Name</div>
-              <input class="field-input" id="input-pdf-name" placeholder="Delerme Deposition Day 1">
-              <div class="hint-text" id="pdf-page-count"></div>
+              <div class="fl">Name</div>
+              <input class="fi" id="input-pdf-name" placeholder="Delerme Deposition Day 1">
+              <div class="hint" id="pdf-page-count"></div>
             </div>
           </div>
         </div>
       </div>
-      <!-- Photo -->
       <div id="ev-photo-fields" style="display:none;">
         <div class="upload-zone" id="ev-photo-zone">
-          <div style="font-size:24px;margin-bottom:6px;">🖼</div>
-          <div style="font-size:12px;color:var(--text-dim);">Click or drag photos here (multiple allowed)</div>
+          <div style="font-size:22px;margin-bottom:6px;">🖼</div>
+          <div style="font-size:12px;color:var(--text-dim);">Click or drag photos here (multiple ok)</div>
           <input type="file" accept="image/*" id="photo-file-input" style="display:none" multiple>
         </div>
         <div id="ev-photo-preview" style="display:none;"><div id="photo-names-list"></div></div>
       </div>
-      <!-- Video -->
       <div id="ev-video-fields" style="display:none;">
-        <div class="field-label">Video Name</div>
-        <input class="field-input" id="input-video-name" placeholder="Surveillance Footage 3/15/24">
-        <div class="field-label">Google Drive Share Link</div>
-        <input class="field-input" id="input-video-url" placeholder="https://drive.google.com/file/d/…/view">
-        <div class="hint-text">Share → "Anyone with the link" → Copy link.</div>
+        <div class="fl">Video Name</div><input class="fi" id="input-video-name" placeholder="Surveillance Footage 3/15/24">
+        <div class="fl">Google Drive Share Link</div><input class="fi" id="input-video-url" placeholder="https://drive.google.com/file/d/…/view">
+        <div class="hint">Share → "Anyone with the link" → Copy link.</div>
       </div>
-      <div class="field-label" style="margin-top:14px;">Associate with Witness (optional)</div>
-      <select class="field-select" id="input-ev-witness"></select>
-      <div id="ev-upload-status" style="display:none;margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gold);"><span class="spinner"></span> Uploading…</div>
+      <div class="fl" style="margin-top:14px;">Associate with Witness (optional)</div>
+      <select class="fsel" id="input-ev-witness"></select>
+      <div id="ev-status" style="display:none;margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gold);"><span class="spinner"></span>Uploading…</div>
     </div>
     <div class="modal-footer">
       <button class="btn-ghost" id="cancel-evidence-modal">Cancel</button>
       <button class="btn-gold" id="save-evidence-btn">Add</button>
     </div>
   </div>
-</div>
+
+  <!-- Reference picker -->
+  <div class="modal-box" id="ref-modal" style="display:none;">
+    <div class="modal-head"><div class="modal-head-title">Insert Document Reference</div><button class="modal-close-x" id="close-ref-modal">✕</button></div>
+    <div class="modal-content">
+      <div class="fl">Document</div>
+      <select class="fsel" id="ref-doc-sel"></select>
+      <div id="ref-page-wrap">
+        <div class="fl">Page Number</div>
+        <input class="fi" id="ref-page-num" type="number" min="1" placeholder="42">
+        <div class="hint" id="ref-page-hint"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" id="cancel-ref-modal">Cancel</button>
+      <button class="btn-gold" id="save-ref-btn">Insert</button>
+    </div>
+  </div>
+
+</div><!-- /modal-overlay -->
 
 <script>
-// ── Config ──
 var PASSWORD = 'ANSFlaws2024';
 var SUPABASE_URL = 'https://ijeqqhwxvybpbrexvwdl.supabase.co';
 var SUPABASE_KEY = 'sb_publishable_5ZSbq_2HSFlTjbryuokt0g_6N5N8TlM';
 var DISPLAY_KEY = 'tc_display_v8';
 var IS_DISPLAY = window.location.hash === '#display';
 
-// ── Supabase client ──
 var sb = null;
-function initSupabase() {
-  return new Promise(function(res) {
-    if (sb) { res(sb); return; }
-    var s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-    s.onload = function() {
-      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-      res(sb);
-    };
-    document.head.appendChild(s);
-  });
-}
-
-// ── State ──
 var cases = [], currentCase = null;
 var witnesses = [], evidence = [];
 var activeWitnessId = null, activeEvidenceId = null;
 var currentPdf = null, currentPage = 1;
 var pdfJsLib = null, pendingPdfData = null, pendingPhotos = [];
 var currentEvType = 'pdf', searchResults = [], searchIdx = 0;
-var outlineTimer = null;
-var idN = 1; function uid(){ return String(idN++); }
+var outlineTimer = null, currentMainTab = 'outline';
 
 // ── Boot ──
 document.getElementById('lock-btn').addEventListener('click', tryLogin);
@@ -453,59 +479,62 @@ function boot(){
   if(IS_DISPLAY){ document.getElementById('display-screen').classList.add('visible'); bootDisplay(); return; }
   document.getElementById('app').classList.add('visible');
   setStatus('Connecting…', true);
-  initSupabase().then(function(){ setStatus('Connected'); loadCases(); bindAll(); });
+  loadSupabase().then(function(){ setStatus('Connected'); loadCases(); bindAll(); });
 }
 
-// ── Status ──
-function setStatus(msg, loading){
-  document.getElementById('status-text').textContent = msg;
-  document.getElementById('status-dot').className = 'status-dot' + (loading ? ' loading' : '');
+function loadSupabase(){
+  return new Promise(function(res){
+    if(sb){ res(); return; }
+    var s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+    s.onload=function(){ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY); res(); };
+    document.head.appendChild(s);
+  });
 }
 
-// ── Load data ──
+function setStatus(msg,busy){
+  document.getElementById('status-text').textContent=msg;
+  document.getElementById('status-dot').className='status-dot'+(busy?' busy':'');
+}
+
+// ── Load ──
 function loadCases(){
-  setStatus('Loading cases…', true);
   sb.from('cases').select('*').order('created_at').then(function(r){
-    cases = r.data || [];
-    renderCaseList();
-    setStatus('Connected');
+    cases=r.data||[]; renderCaseList();
     if(cases.length) selectCase(cases[0].id);
   });
 }
-
 function loadCaseData(caseId){
-  setStatus('Loading…', true);
+  setStatus('Loading…',true);
   Promise.all([
-    sb.from('witnesses').select('*').eq('case_id', caseId).order('created_at'),
-    sb.from('evidence').select('*').eq('case_id', caseId).order('created_at')
+    sb.from('witnesses').select('*').eq('case_id',caseId).order('created_at'),
+    sb.from('evidence').select('*').eq('case_id',caseId).order('created_at')
   ]).then(function(results){
-    witnesses = results[0].data || [];
-    evidence = results[1].data || [];
-    activeWitnessId = null; activeEvidenceId = null; currentPdf = null;
-    showContentEmpty();
-    renderSidebar();
-    setStatus('Connected');
+    witnesses=results[0].data||[]; evidence=results[1].data||[];
+    activeWitnessId=null; activeEvidenceId=null; currentPdf=null;
     document.getElementById('witness-header').style.display='none';
-    document.getElementById('outline-textarea').value='';
+    document.getElementById('outline-edit').value='';
+    document.getElementById('outline-rendered').style.display='none';
+    document.getElementById('outline-edit').style.display='block';
+    showContentEmpty(); renderSidebar(); setStatus('Connected');
   });
 }
 
-// ── Bind events ──
+// ── Bind ──
 function bindAll(){
-  // Nav / display
   document.getElementById('display-tab-btn').addEventListener('click', openDisplayTab);
 
   // Cases
-  document.getElementById('btn-new-case').addEventListener('click', showCaseModal);
-  document.getElementById('close-case-modal').addEventListener('click', hideCaseModal);
-  document.getElementById('cancel-case-modal').addEventListener('click', hideCaseModal);
+  document.getElementById('btn-new-case').addEventListener('click', function(){ showModal('case-modal'); setTimeout(function(){ document.getElementById('input-case-name').focus(); },60); });
+  document.getElementById('close-case-modal').addEventListener('click', function(){ hideModal('case-modal'); });
+  document.getElementById('cancel-case-modal').addEventListener('click', function(){ hideModal('case-modal'); });
   document.getElementById('save-case-btn').addEventListener('click', saveCase);
   document.getElementById('input-case-name').addEventListener('keydown', function(e){ if(e.key==='Enter') saveCase(); });
 
   // Witnesses
-  document.getElementById('btn-add-witness').addEventListener('click', showWitnessModal);
-  document.getElementById('close-witness-modal').addEventListener('click', hideWitnessModal);
-  document.getElementById('cancel-witness-modal').addEventListener('click', hideWitnessModal);
+  document.getElementById('btn-add-witness').addEventListener('click', function(){ if(!currentCase){alert('Select a case first.');return;} document.getElementById('input-witness-name').value=''; document.getElementById('input-witness-role').value=''; showModal('witness-modal'); setTimeout(function(){document.getElementById('input-witness-name').focus();},60); });
+  document.getElementById('close-witness-modal').addEventListener('click', function(){ hideModal('witness-modal'); });
+  document.getElementById('cancel-witness-modal').addEventListener('click', function(){ hideModal('witness-modal'); });
   document.getElementById('save-witness-btn').addEventListener('click', saveWitness);
   document.getElementById('input-witness-name').addEventListener('keydown', function(e){ if(e.key==='Enter') saveWitness(); });
 
@@ -523,7 +552,35 @@ function bindAll(){
   bindDrop('ev-photo-zone', function(files){ var imgs=Array.from(files).filter(function(f){return /^image\//.test(f.type);}); if(imgs.length) processPhotoFiles(imgs); });
 
   // Modal overlay
-  document.getElementById('modal-overlay').addEventListener('click', function(e){ if(e.target===document.getElementById('modal-overlay')){ hideCaseModal(); hideWitnessModal(); hideEvidenceModal(); } });
+  document.getElementById('modal-overlay').addEventListener('click', function(e){ if(e.target===document.getElementById('modal-overlay')){ hideModal('case-modal'); hideModal('witness-modal'); hideEvidenceModal(); hideModal('ref-modal'); } });
+
+  // Tabs
+  document.getElementById('tab-outline').addEventListener('click', function(){ switchTab('outline'); });
+  document.getElementById('tab-evidence').addEventListener('click', function(){ switchTab('evidence'); });
+
+  // Outline
+  document.getElementById('outline-edit').addEventListener('blur', function(){
+    var text=document.getElementById('outline-edit').value;
+    if(text.trim()){ showRenderedOutline(text); }
+  });
+  document.getElementById('outline-rendered').addEventListener('click', function(e){
+    if(e.target.classList.contains('o-ref')) return;
+    document.getElementById('outline-rendered').style.display='none';
+    document.getElementById('outline-edit').style.display='block';
+    document.getElementById('outline-edit').focus();
+  });
+  document.getElementById('btn-save-outline').addEventListener('click', saveOutline);
+  document.getElementById('outline-edit').addEventListener('input', function(){
+    clearTimeout(outlineTimer);
+    outlineTimer=setTimeout(saveOutline, 2500);
+  });
+
+  // Reference
+  document.getElementById('btn-insert-ref').addEventListener('click', showRefModal);
+  document.getElementById('close-ref-modal').addEventListener('click', function(){ hideModal('ref-modal'); });
+  document.getElementById('cancel-ref-modal').addEventListener('click', function(){ hideModal('ref-modal'); });
+  document.getElementById('save-ref-btn').addEventListener('click', insertRef);
+  document.getElementById('ref-doc-sel').addEventListener('change', updateRefPageHint);
 
   // PDF nav
   document.getElementById('btn-prev').addEventListener('click', function(){ changePage(-1); });
@@ -544,13 +601,6 @@ function bindAll(){
   document.getElementById('btn-push-video').addEventListener('click', pushVideo);
   document.getElementById('btn-clear-video').addEventListener('click', clearDisplay);
 
-  // Outline save
-  document.getElementById('btn-save-outline').addEventListener('click', saveOutline);
-  document.getElementById('outline-textarea').addEventListener('input', function(){
-    clearTimeout(outlineTimer);
-    outlineTimer = setTimeout(saveOutline, 2000);
-  });
-
   // Keyboard
   document.addEventListener('keydown', function(e){
     var t=document.activeElement.tagName;
@@ -560,21 +610,110 @@ function bindAll(){
   });
 }
 
-// ── Cases ──
-function showCaseModal(){
-  document.getElementById('input-case-name').value='';
-  document.getElementById('input-case-docket').value='';
-  document.getElementById('input-case-court').value='';
-  showModal('case-modal');
-  setTimeout(function(){ document.getElementById('input-case-name').focus(); },60);
+// ── Tabs ──
+function switchTab(tab){
+  currentMainTab=tab;
+  document.getElementById('tab-outline').classList.toggle('active',tab==='outline');
+  document.getElementById('tab-evidence').classList.toggle('active',tab==='evidence');
+  document.getElementById('outline-tab').style.display=tab==='outline'?'flex':'none';
+  document.getElementById('evidence-tab').style.display=tab==='evidence'?'flex':'none';
+  document.getElementById('btn-insert-ref').style.display=tab==='outline'?'block':'none';
+  document.getElementById('btn-save-outline').style.display=tab==='outline'?'block':'none';
 }
-function hideCaseModal(){ hideModal('case-modal'); }
+
+// ── Outline ──
+function renderOutlineText(text){
+  var html='';
+  text.split('\n').forEach(function(line){
+    line=line.trimEnd();
+    if(line.startsWith('## ')){
+      html+='<div class="o-topic">'+escLine(line.slice(3))+'</div>';
+    } else if(/^[Qq]:\s/.test(line)){
+      html+='<div class="o-q"><span class="o-q-label">Q</span>'+parseRefs(line.replace(/^[Qq]:\s*/,''))+'</div>';
+    } else if(line.trim()===''){
+      html+='<div style="height:8px;"></div>';
+    } else {
+      html+='<div class="o-plain">'+parseRefs(line)+'</div>';
+    }
+  });
+  return html;
+}
+
+function parseRefs(text){
+  // Replace [Doc Name p.42] or [Doc Name → p.42]
+  var escaped=escHtml(text);
+  return escaped.replace(/\[([^\]]+?)\s*(?:&rarr;|→|p\.?)\s*(\d+)\]/g, function(match,docName,pageNum){
+    return '<span class="o-ref" data-doc="'+escHtml(docName.trim())+'" data-page="'+pageNum+'">'+escHtml(docName.trim())+' p.'+pageNum+'</span>';
+  });
+}
+
+function escLine(s){ return escHtml(s); }
+function escHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function showRenderedOutline(text){
+  var rendered=document.getElementById('outline-rendered');
+  rendered.innerHTML=renderOutlineText(text);
+  rendered.querySelectorAll('.o-ref').forEach(function(el){
+    el.addEventListener('click', function(){
+      var docName=el.dataset.doc;
+      var pageNum=parseInt(el.dataset.page,10);
+      var ev=evidence.find(function(e){ return e.kind==='pdf'&&e.name.toLowerCase().indexOf(docName.toLowerCase())!==-1; });
+      if(!ev){ alert('Document "'+docName+'" not found in evidence.'); return; }
+      switchTab('evidence');
+      openEvidence(ev.id);
+      setTimeout(function(){ currentPage=Math.max(1,Math.min(pageNum,ev.num_pages||9999)); renderPage(); },400);
+    });
+  });
+  rendered.style.display='block';
+  document.getElementById('outline-edit').style.display='none';
+}
+
+function saveOutline(){
+  if(!activeWitnessId) return;
+  var text=document.getElementById('outline-edit').value;
+  var w=witnesses.find(function(x){return x.id===activeWitnessId;});
+  if(w&&w.outline===text) return;
+  if(w) w.outline=text;
+  sb.from('witnesses').update({outline:text}).eq('id',activeWitnessId);
+}
+
+// ── Reference modal ──
+function showRefModal(){
+  var pdfs=evidence.filter(function(e){return e.kind==='pdf';});
+  if(!pdfs.length){ alert('No PDF documents in this case.'); return; }
+  var sel=document.getElementById('ref-doc-sel');
+  sel.innerHTML=pdfs.map(function(e){return '<option value="'+e.id+'">'+escHtml(e.name)+'</option>';}).join('');
+  document.getElementById('ref-page-num').value='';
+  updateRefPageHint();
+  showModal('ref-modal');
+  setTimeout(function(){document.getElementById('ref-page-num').focus();},60);
+}
+function updateRefPageHint(){
+  var sel=document.getElementById('ref-doc-sel');
+  var ev=evidence.find(function(e){return e.id===sel.value;});
+  document.getElementById('ref-page-hint').textContent=ev&&ev.num_pages?ev.num_pages+' pages.':'';
+}
+function insertRef(){
+  var sel=document.getElementById('ref-doc-sel');
+  var ev=evidence.find(function(e){return e.id===sel.value;}); if(!ev) return;
+  var page=document.getElementById('ref-page-num').value.trim();
+  var refText=page?'['+ev.name+' p.'+page+']':'['+ev.name+']';
+  var ta=document.getElementById('outline-edit');
+  document.getElementById('outline-rendered').style.display='none';
+  ta.style.display='block'; ta.focus();
+  var start=ta.selectionStart,end=ta.selectionEnd;
+  ta.value=ta.value.slice(0,start)+refText+ta.value.slice(end);
+  ta.selectionStart=ta.selectionEnd=start+refText.length;
+  hideModal('ref-modal');
+}
+
+// ── Cases ──
 function saveCase(){
   var name=document.getElementById('input-case-name').value.trim(); if(!name) return;
-  setStatus('Saving…', true);
+  setStatus('Saving…',true);
   sb.from('cases').insert({name:name,docket_number:document.getElementById('input-case-docket').value.trim(),court:document.getElementById('input-case-court').value.trim()}).select().then(function(r){
-    if(r.data&&r.data[0]){ cases.push(r.data[0]); renderCaseList(); selectCase(r.data[0].id); }
-    hideCaseModal(); setStatus('Connected');
+    if(r.data&&r.data[0]){cases.push(r.data[0]);renderCaseList();selectCase(r.data[0].id);}
+    hideModal('case-modal'); setStatus('Connected');
   });
 }
 function selectCase(id){
@@ -582,105 +721,111 @@ function selectCase(id){
   if(!currentCase) return;
   document.getElementById('case-label').textContent=currentCase.name+(currentCase.docket_number?' · '+currentCase.docket_number:'');
   renderCaseList();
-  document.querySelectorAll('.view').forEach(function(el){ el.classList.remove('visible'); });
+  document.querySelectorAll('.view').forEach(function(el){el.classList.remove('visible');});
   document.getElementById('trial-view').classList.add('visible');
   loadCaseData(id);
 }
 function renderCaseList(){
   var cl=document.getElementById('case-list');
-  cl.innerHTML=cases.map(function(c){ return '<button class="case-btn'+(currentCase&&currentCase.id===c.id?' sel':'')+'" data-cid="'+c.id+'">'+esc(c.name)+'</button>'; }).join('');
-  cl.querySelectorAll('[data-cid]').forEach(function(btn){ btn.addEventListener('click',function(){ selectCase(btn.dataset.cid); }); });
+  cl.innerHTML=cases.map(function(c){return '<button class="case-btn'+(currentCase&&currentCase.id===c.id?' sel':'')+'" data-cid="'+c.id+'">'+escHtml(c.name)+'</button>';}).join('');
+  cl.querySelectorAll('[data-cid]').forEach(function(btn){btn.addEventListener('click',function(){selectCase(btn.dataset.cid);});});
 }
 
 // ── Witnesses ──
-function showWitnessModal(){
-  if(!currentCase){ alert('Select a case first.'); return; }
-  document.getElementById('input-witness-name').value='';
-  document.getElementById('input-witness-role').value='';
-  showModal('witness-modal');
-  setTimeout(function(){ document.getElementById('input-witness-name').focus(); },60);
-}
-function hideWitnessModal(){ hideModal('witness-modal'); }
 function saveWitness(){
   var name=document.getElementById('input-witness-name').value.trim(); if(!name) return;
   setStatus('Saving…',true);
   sb.from('witnesses').insert({case_id:currentCase.id,name:name,role:document.getElementById('input-witness-role').value.trim(),outline:''}).select().then(function(r){
-    if(r.data&&r.data[0]){ witnesses.push(r.data[0]); renderSidebar(); }
-    hideWitnessModal(); setStatus('Connected');
+    if(r.data&&r.data[0]){witnesses.push(r.data[0]);renderSidebar();}
+    hideModal('witness-modal'); setStatus('Connected');
   });
 }
 function selectWitness(id){
   saveOutline();
   activeWitnessId=id;
   var w=witnesses.find(function(x){return x.id===id;});
-  document.getElementById('outline-textarea').value=w?w.outline||'':'';
+  var txt=w?w.outline||'':'';
+  document.getElementById('outline-edit').value=txt;
+  if(txt.trim()){ showRenderedOutline(txt); }
+  else { document.getElementById('outline-rendered').style.display='none'; document.getElementById('outline-edit').style.display='block'; }
   if(w){ document.getElementById('witness-header').style.display='flex'; document.getElementById('witness-header-name').textContent=w.name; document.getElementById('witness-header-role').textContent=w.role||''; }
   renderSidebar();
 }
-function saveOutline(){
-  if(!activeWitnessId) return;
-  var text=document.getElementById('outline-textarea').value;
-  var w=witnesses.find(function(x){return x.id===activeWitnessId;});
-  if(w&&w.outline===text) return;
-  if(w) w.outline=text;
-  sb.from('witnesses').update({outline:text}).eq('id',activeWitnessId);
-}
 
-// ── Evidence ──
+// ── Evidence modal ──
 function showEvidenceModal(){
-  if(!currentCase){ alert('Select a case first.'); return; }
+  if(!currentCase){alert('Select a case first.');return;}
   pendingPdfData=null; pendingPhotos=[];
-  document.getElementById('ev-pdf-preview').style.display='none';
-  document.getElementById('ev-pdf-zone').style.display='block';
-  document.getElementById('ev-pdf-zone').innerHTML='<div style="font-size:24px;margin-bottom:6px;">📄</div><div style="font-size:12px;color:var(--text-dim);">Click or drag a PDF here</div><input type="file" accept=".pdf" id="pdf-file-input" style="display:none">';
-  document.getElementById('pdf-file-input').addEventListener('change', function(e){ if(e.target.files[0]) processPdfFile(e.target.files[0]); e.target.value=''; });
+  resetPdfZone();
   document.getElementById('ev-photo-preview').style.display='none';
   document.getElementById('ev-photo-zone').style.display='block';
   document.getElementById('input-video-name').value='';
   document.getElementById('input-video-url').value='';
-  document.getElementById('ev-upload-status').style.display='none';
+  document.getElementById('ev-status').style.display='none';
   var sel=document.getElementById('input-ev-witness');
-  sel.innerHTML='<option value="">All witnesses</option>'+witnesses.map(function(w){return '<option value="'+w.id+'">'+esc(w.name)+'</option>';}).join('');
-  setEvType('pdf');
-  showModal('evidence-modal');
+  sel.innerHTML='<option value="">All witnesses</option>'+witnesses.map(function(w){return '<option value="'+w.id+'">'+escHtml(w.name)+'</option>';}).join('');
+  setEvType('pdf'); showModal('evidence-modal');
 }
-function hideEvidenceModal(){ pendingPdfData=null; pendingPhotos=[]; hideModal('evidence-modal'); }
+function hideEvidenceModal(){pendingPdfData=null;pendingPhotos=[];hideModal('evidence-modal');}
+function resetPdfZone(){
+  var z=document.getElementById('ev-pdf-zone');
+  z.style.display='block';
+  z.innerHTML='<div style="font-size:22px;margin-bottom:6px;">📄</div><div style="font-size:12px;color:var(--text-dim);">Click or drag a PDF here</div><input type="file" accept=".pdf" id="pdf-file-input" style="display:none">';
+  document.getElementById('pdf-file-input').addEventListener('change',function(e){if(e.target.files[0])processPdfFile(e.target.files[0]);e.target.value='';});
+  document.getElementById('ev-pdf-preview').style.display='none';
+}
 function setEvType(type){
   currentEvType=type;
-  document.querySelectorAll('.type-opt').forEach(function(o){ o.classList.toggle('sel',o.dataset.type===type); });
+  document.querySelectorAll('.type-opt').forEach(function(o){o.classList.toggle('sel',o.dataset.type===type);});
   document.getElementById('ev-pdf-fields').style.display=type==='pdf'?'block':'none';
   document.getElementById('ev-photo-fields').style.display=type==='photo'?'block':'none';
   document.getElementById('ev-video-fields').style.display=type==='video'?'block':'none';
 }
 
+// ── PDF upload ──
+function loadPdfJs(){
+  return new Promise(function(res){
+    if(pdfJsLib){res(pdfJsLib);return;}
+    var s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload=function(){window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';pdfJsLib=window.pdfjsLib;res(pdfJsLib);};
+    document.head.appendChild(s);
+  });
+}
+function renderToDataUrl(pdfDoc,pageNum,scale){
+  return pdfDoc.getPage(pageNum).then(function(page){
+    var vp=page.getViewport({scale:scale}),c=document.createElement('canvas');
+    c.width=vp.width;c.height=vp.height;
+    return page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise.then(function(){return c.toDataURL('image/jpeg',0.88);});
+  });
+}
 function processPdfFile(file){
-  document.getElementById('ev-pdf-zone').innerHTML='<div class="spinner"></div>';
+  document.getElementById('ev-pdf-zone').innerHTML='<div class="spinner"></div> Reading PDF…';
   loadPdfJs().then(function(lib){
-    return file.arrayBuffer().then(function(buf){ return lib.getDocument({data:buf}).promise; }).then(function(pdfDoc){
+    return file.arrayBuffer().then(function(buf){return lib.getDocument({data:buf}).promise;}).then(function(pdfDoc){
       return renderToDataUrl(pdfDoc,1,1.4).then(function(coverUrl){
         pendingPdfData={pdfDoc:pdfDoc,coverUrl:coverUrl,numPages:pdfDoc.numPages,fileName:file.name,fileObj:file};
         document.getElementById('input-pdf-name').value=file.name.replace(/\.pdf$/i,'');
-        document.getElementById('doc-modal-thumb').src=coverUrl;
+        document.getElementById('doc-thumb').src=coverUrl;
         document.getElementById('pdf-page-count').textContent=pdfDoc.numPages+' pages.';
         document.getElementById('ev-pdf-zone').style.display='none';
         document.getElementById('ev-pdf-preview').style.display='block';
       });
     });
-  }).catch(function(err){ alert('Failed to read PDF: '+err.message); });
+  }).catch(function(err){alert('Failed to read PDF: '+err.message);resetPdfZone();});
 }
-
 function processPhotoFiles(files){
   pendingPhotos=[];
   Promise.all(files.map(function(file){
     return new Promise(function(res){
       var reader=new FileReader();
-      reader.onload=function(ev){ pendingPhotos.push({name:file.name.replace(/\.[^.]+$/,''),dataUrl:ev.target.result,fileObj:file}); res(); };
+      reader.onload=function(ev){pendingPhotos.push({name:file.name.replace(/\.[^.]+$/,''),dataUrl:ev.target.result,fileObj:file});res();};
       reader.readAsDataURL(file);
     });
   })).then(function(){
     document.getElementById('ev-photo-zone').style.display='none';
     document.getElementById('photo-names-list').innerHTML=pendingPhotos.map(function(p,i){
-      return '<div style="margin-bottom:8px;display:flex;align-items:center;gap:8px;"><img src="'+p.dataUrl+'" style="width:32px;height:32px;object-fit:cover;border-radius:2px;border:1px solid var(--border);"><div class="flex-1"><div class="field-label">Name</div><input class="field-input" id="pname-'+i+'" value="'+esc(p.name)+'" style="margin-bottom:0;"></div></div>';
+      return '<div style="margin-bottom:8px;display:flex;align-items:center;gap:8px;"><img src="'+p.dataUrl+'" style="width:32px;height:32px;object-fit:cover;border-radius:2px;border:1px solid var(--border);"><div class="flex-1"><div class="fl">Name</div><input class="fi" id="pname-'+i+'" value="'+escHtml(p.name)+'" style="margin-bottom:0;"></div></div>';
     }).join('');
     document.getElementById('ev-photo-preview').style.display='block';
   });
@@ -689,27 +834,20 @@ function processPhotoFiles(files){
 async function saveEvidence(){
   if(!currentCase) return;
   var witnessId=document.getElementById('input-ev-witness').value||null;
-  document.getElementById('ev-upload-status').style.display='block';
+  document.getElementById('ev-status').style.display='block';
   document.getElementById('save-evidence-btn').disabled=true;
-
-  try {
+  try{
     if(currentEvType==='pdf'){
-      if(!pendingPdfData){ alert('Select a PDF first.'); return; }
+      if(!pendingPdfData){alert('Select a PDF first.');return;}
       var name=document.getElementById('input-pdf-name').value.trim()||'Document';
-      // Upload PDF to storage
       var path='pdfs/'+currentCase.id+'/'+Date.now()+'_'+pendingPdfData.fileName;
-      var uploadRes=await sb.storage.from('evidence').upload(path, pendingPdfData.fileObj, {contentType:'application/pdf'});
-      if(uploadRes.error) throw uploadRes.error;
+      var up=await sb.storage.from('evidence').upload(path,pendingPdfData.fileObj,{contentType:'application/pdf'});
+      if(up.error) throw up.error;
       var pubUrl=sb.storage.from('evidence').getPublicUrl(path).data.publicUrl;
-      // Save cover as compressed data url (small enough for DB)
-      var rec={case_id:currentCase.id,witness_id:witnessId,name:name,kind:'pdf',storage_path:pubUrl,num_pages:pendingPdfData.numPages,cover_url:pendingPdfData.coverUrl};
-      var ins=await sb.from('evidence').insert(rec).select();
-      if(ins.data&&ins.data[0]){
-        var ev=ins.data[0]; ev._pdfDoc=pendingPdfData.pdfDoc;
-        evidence.push(ev); renderSidebar(); openEvidence(ev.id);
-      }
+      var ins=await sb.from('evidence').insert({case_id:currentCase.id,witness_id:witnessId,name:name,kind:'pdf',storage_path:pubUrl,num_pages:pendingPdfData.numPages,cover_url:pendingPdfData.coverUrl}).select();
+      if(ins.data&&ins.data[0]){var ev=ins.data[0];ev._pdfDoc=pendingPdfData.pdfDoc;evidence.push(ev);renderSidebar();openEvidence(ev.id);}
     } else if(currentEvType==='photo'){
-      if(!pendingPhotos.length){ alert('Select photos first.'); return; }
+      if(!pendingPhotos.length){alert('Select photos first.');return;}
       var lastId=null;
       for(var i=0;i<pendingPhotos.length;i++){
         var p=pendingPhotos[i];
@@ -719,33 +857,22 @@ async function saveEvidence(){
         var pup=await sb.storage.from('evidence').upload(ppath,p.fileObj,{contentType:p.fileObj.type});
         if(pup.error) throw pup.error;
         var ppub=sb.storage.from('evidence').getPublicUrl(ppath).data.publicUrl;
-        var prec={case_id:currentCase.id,witness_id:witnessId,name:pname,kind:'photo',storage_path:ppub,cover_url:p.dataUrl};
-        var pins=await sb.from('evidence').insert(prec).select();
-        if(pins.data&&pins.data[0]){ evidence.push(pins.data[0]); lastId=pins.data[0].id; }
+        var pins=await sb.from('evidence').insert({case_id:currentCase.id,witness_id:witnessId,name:pname,kind:'photo',storage_path:ppub,cover_url:p.dataUrl}).select();
+        if(pins.data&&pins.data[0]){evidence.push(pins.data[0]);lastId=pins.data[0].id;}
       }
       renderSidebar(); if(lastId) openEvidence(lastId);
     } else if(currentEvType==='video'){
       var vname=document.getElementById('input-video-name').value.trim();
       var vurl=document.getElementById('input-video-url').value.trim();
-      if(!vname||!vurl){ alert('Enter name and link.'); return; }
-      var fid=extractDriveId(vurl); if(!fid){ alert('Invalid Google Drive link.'); return; }
-      var vrec={case_id:currentCase.id,witness_id:witnessId,name:vname,kind:'video',file_id:fid};
-      var vins=await sb.from('evidence').insert(vrec).select();
-      if(vins.data&&vins.data[0]){ evidence.push(vins.data[0]); renderSidebar(); openEvidence(vins.data[0].id); }
+      if(!vname||!vurl){alert('Enter name and link.');return;}
+      var fid=extractDriveId(vurl); if(!fid){alert('Invalid Google Drive link.');return;}
+      var vins=await sb.from('evidence').insert({case_id:currentCase.id,witness_id:witnessId,name:vname,kind:'video',file_id:fid}).select();
+      if(vins.data&&vins.data[0]){evidence.push(vins.data[0]);renderSidebar();openEvidence(vins.data[0].id);}
     }
-  } catch(err) { alert('Upload failed: '+err.message); console.error(err); }
-  document.getElementById('ev-upload-status').style.display='none';
+  }catch(err){alert('Upload failed: '+err.message);console.error(err);}
+  document.getElementById('ev-status').style.display='none';
   document.getElementById('save-evidence-btn').disabled=false;
   hideEvidenceModal(); setStatus('Connected');
-}
-
-function removeEvidence(id){
-  if(!confirm('Remove this evidence?')) return;
-  sb.from('evidence').delete().eq('id',id).then(function(){
-    evidence=evidence.filter(function(e){return e.id!==id;});
-    if(activeEvidenceId===id){activeEvidenceId=null;showContentEmpty();}
-    renderSidebar();
-  });
 }
 
 // ── Open evidence ──
@@ -758,39 +885,22 @@ function openEvidence(id){
   renderSidebar();
 }
 
-// ── PDF viewer ──
-function loadPdfJs(){
-  return new Promise(function(res){
-    if(pdfJsLib){res(pdfJsLib);return;}
-    var s=document.createElement('script');
-    s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-    s.onload=function(){ window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; pdfJsLib=window.pdfjsLib; res(pdfJsLib); };
-    document.head.appendChild(s);
-  });
-}
-function renderToDataUrl(pdfDoc,pageNum,scale){
-  return pdfDoc.getPage(pageNum).then(function(page){
-    var vp=page.getViewport({scale:scale}),c=document.createElement('canvas');
-    c.width=vp.width;c.height=vp.height;
-    return page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise.then(function(){return c.toDataURL('image/jpeg',0.88);});
-  });
+function showContentEmpty(){
+  document.getElementById('content-empty').style.display='flex';
+  document.getElementById('pdf-viewer').style.display='none';
+  document.getElementById('photo-viewer').style.display='none';
+  document.getElementById('video-viewer').style.display='none';
 }
 
+// ── PDF viewer ──
 function openPdf(ev){
-  showContentEmpty();
-  setStatus('Loading PDF…',true);
-  // If already have pdfDoc in memory (just uploaded), use it directly
-  if(ev._pdfDoc){ _openPdfWithDoc(ev,ev._pdfDoc); setStatus('Connected'); return; }
-  // Otherwise load from storage URL
-  loadPdfJs().then(function(lib){
-    return lib.getDocument(ev.storage_path).promise;
-  }).then(function(pdfDoc){
-    ev._pdfDoc=pdfDoc;
-    _openPdfWithDoc(ev,pdfDoc);
-    setStatus('Connected');
-  }).catch(function(err){ setStatus('Failed to load PDF'); console.error(err); });
+  showContentEmpty(); setStatus('Loading PDF…',true);
+  if(ev._pdfDoc){_showPdf(ev);setStatus('Connected');return;}
+  loadPdfJs().then(function(lib){return lib.getDocument(ev.storage_path).promise;}).then(function(pdfDoc){
+    ev._pdfDoc=pdfDoc; _showPdf(ev); setStatus('Connected');
+  }).catch(function(err){setStatus('Load failed');console.error(err);});
 }
-function _openPdfWithDoc(ev,pdfDoc){
+function _showPdf(ev){
   currentPdf=ev; currentPage=1;
   searchResults=[]; searchIdx=0;
   document.getElementById('search-result-label').textContent='';
@@ -807,25 +917,19 @@ function _openPdfWithDoc(ev,pdfDoc){
   document.getElementById('btn-push-page').disabled=false;
   renderPage();
 }
-function showContentEmpty(){
-  document.getElementById('content-empty').style.display='flex';
-  document.getElementById('pdf-viewer').style.display='none';
-  document.getElementById('photo-viewer').style.display='none';
-  document.getElementById('video-viewer').style.display='none';
-}
 function renderPage(){
   if(!currentPdf||!currentPdf._pdfDoc) return;
   document.getElementById('btn-prev').disabled=currentPage<=1;
   document.getElementById('btn-next').disabled=currentPage>=currentPdf.num_pages;
   document.getElementById('page-num-input').value=currentPage;
   var wrap=document.getElementById('canvas-wrap');
-  var maxW=wrap.clientWidth-32;
+  var maxW=Math.max(wrap.clientWidth-32,200);
   currentPdf._pdfDoc.getPage(currentPage).then(function(page){
     var vp0=page.getViewport({scale:1});
     var scale=Math.min(maxW/vp0.width,2.2);
     var vp=page.getViewport({scale:scale});
     var canvas=document.getElementById('main-canvas');
-    canvas.width=vp.width;canvas.height=vp.height;
+    canvas.width=vp.width; canvas.height=vp.height;
     page.render({canvasContext:canvas.getContext('2d'),viewport:vp});
   });
 }
@@ -860,8 +964,8 @@ function runPdfSearch(){
   var pages=[];
   for(var i=1;i<=currentPdf.num_pages;i++) pages.push(getPageText(i));
   Promise.all(pages).then(function(texts){
-    texts.forEach(function(text,i){ if(text.indexOf(query)!==-1) searchResults.push(i+1); });
-    if(!searchResults.length){ document.getElementById('search-result-label').textContent='Not found'; return; }
+    texts.forEach(function(text,i){if(text.indexOf(query)!==-1) searchResults.push(i+1);});
+    if(!searchResults.length){document.getElementById('search-result-label').textContent='Not found';return;}
     searchIdx=0; currentPage=searchResults[0]; renderPage();
     document.getElementById('search-result-label').textContent='1 of '+searchResults.length;
   });
@@ -942,53 +1046,38 @@ function bootDisplay(){
   var lastAt=0;
   setInterval(function(){
     var raw=localStorage.getItem(DISPLAY_KEY); if(!raw) return;
-    try{ var d=JSON.parse(raw); if(d.pushedAt!==lastAt){lastAt=d.pushedAt;window._dvData=d;dvShow(d.type||'blank');} }catch(e){}
+    try{var d=JSON.parse(raw);if(d.pushedAt!==lastAt){lastAt=d.pushedAt;window._dvData=d;dvShow(d.type||'blank');}}catch(e){}
   },900);
 }
 function dvShow(phase){
   var data=window._dvData;
   var ds=document.getElementById('display-screen');
-  var vf=document.getElementById('dv-video-frame');
+  var vf=document.getElementById('dv-vframe');
   var content=document.getElementById('dv-content');
   ds.classList.remove('white'); vf.style.display='none'; vf.src=''; content.style.display='flex';
   document.getElementById('dv-btn-cover').className='dv-ctrl '+(phase==='cover'?'on':'off');
   document.getElementById('dv-btn-main').className='dv-ctrl '+(phase==='page'||phase==='photo'?'on':'off');
   document.getElementById('dv-btn-video').className='dv-ctrl '+(phase==='video'?'on':'off');
   document.getElementById('dv-label').textContent=data?data.docName:'';
-  if(phase==='blank'||!data){content.innerHTML='<div class="dv-blank-text">Trial Cockpit</div>';return;}
-  if(phase==='cover'){
-    ds.classList.add('white');
-    content.innerHTML=data.coverUrl?'<div style="display:flex;flex-direction:column;align-items:center;gap:12px;"><img class="dv-image shadowed" src="'+data.coverUrl+'"><div class="dv-caption gray">COVER — '+esc(data.docName)+'</div></div>':'<div class="dv-blank-text">'+esc(data.docName)+'</div>';
-    return;
-  }
-  if(phase==='page'){
-    ds.classList.add('white');
-    content.innerHTML=data.pageUrl?'<div style="display:flex;flex-direction:column;align-items:center;gap:12px;"><img class="dv-image shadowed" src="'+data.pageUrl+'"><div class="dv-caption red">p. '+data.pageNum+' — '+esc(data.docName)+'</div></div>':'<div class="dv-blank-text">'+esc(data.docName)+'</div>';
-    return;
-  }
-  if(phase==='photo'&&data.photoUrl){
-    ds.classList.add('white');
-    content.innerHTML='<div style="display:flex;flex-direction:column;align-items:center;gap:12px;"><img class="dv-image" src="'+data.photoUrl+'" style="max-height:88vh;max-width:94vw;"><div class="dv-caption gray">'+esc(data.docName)+'</div></div>';
-    return;
-  }
-  if(phase==='video'&&data.fileId){
-    content.style.display='none'; vf.src=driveEmbed(data.fileId)+'?autoplay=1'; vf.style.display='block'; return;
-  }
+  if(phase==='blank'||!data){content.innerHTML='<div class="dv-blank">Trial Cockpit</div>';return;}
+  if(phase==='cover'){ds.classList.add('white');content.innerHTML=data.coverUrl?'<div style="display:flex;flex-direction:column;align-items:center;gap:12px;"><img class="dv-img sh" src="'+data.coverUrl+'"><div class="dv-cap gray">COVER — '+escHtml(data.docName)+'</div></div>':'<div class="dv-blank">'+escHtml(data.docName)+'</div>';return;}
+  if(phase==='page'){ds.classList.add('white');content.innerHTML=data.pageUrl?'<div style="display:flex;flex-direction:column;align-items:center;gap:12px;"><img class="dv-img sh" src="'+data.pageUrl+'"><div class="dv-cap red">p. '+data.pageNum+' — '+escHtml(data.docName)+'</div></div>':'<div class="dv-blank">'+escHtml(data.docName)+'</div>';return;}
+  if(phase==='photo'&&data.photoUrl){ds.classList.add('white');content.innerHTML='<div style="display:flex;flex-direction:column;align-items:center;gap:12px;"><img class="dv-img" src="'+data.photoUrl+'" style="max-height:88vh;max-width:94vw;"><div class="dv-cap gray">'+escHtml(data.docName)+'</div></div>';return;}
+  if(phase==='video'&&data.fileId){content.style.display='none';vf.src=driveEmbed(data.fileId)+'?autoplay=1';vf.style.display='block';return;}
 }
 
-// ── Render ──
+// ── Render sidebar ──
 function renderSidebar(){
   var wl=document.getElementById('witness-list-sidebar');
-  wl.innerHTML=witnesses.map(function(w){ return '<button class="sb-witness-btn'+(activeWitnessId===w.id?' sel':'')+'" data-wid="'+w.id+'"><div class="sb-dot"></div>'+esc(w.name)+'</button>'; }).join('');
-  wl.querySelectorAll('[data-wid]').forEach(function(btn){ btn.addEventListener('click',function(){selectWitness(btn.dataset.wid);}); });
-
+  wl.innerHTML=witnesses.map(function(w){return '<button class="sb-witness-btn'+(activeWitnessId===w.id?' sel':'')+'" data-wid="'+w.id+'"><div class="sb-dot"></div>'+escHtml(w.name)+'</button>';}).join('');
+  wl.querySelectorAll('[data-wid]').forEach(function(btn){btn.addEventListener('click',function(){selectWitness(btn.dataset.wid);});});
   document.getElementById('ev-count').textContent=evidence.length;
   var el=document.getElementById('evidence-list-sidebar');
   el.innerHTML=evidence.map(function(ev){
     var thumb=ev.kind==='photo'?'<img class="sb-item-thumb" src="'+(ev.storage_path||ev.cover_url)+'" alt="">':ev.cover_url?'<img class="sb-item-thumb" src="'+ev.cover_url+'" alt="">':'<span style="font-size:11px;width:16px;text-align:center;flex-shrink:0;">'+(ev.kind==='video'?'▶':'📄')+'</span>';
-    return '<button class="sb-item'+(activeEvidenceId===ev.id?' sel':'')+'" data-eid="'+ev.id+'">'+thumb+'<span class="sb-item-name">'+esc(ev.name)+'</span></button>';
+    return '<button class="sb-item'+(activeEvidenceId===ev.id?' sel':'')+'" data-eid="'+ev.id+'">'+thumb+'<span class="sb-item-name">'+escHtml(ev.name)+'</span></button>';
   }).join('');
-  el.querySelectorAll('[data-eid]').forEach(function(btn){ btn.addEventListener('click',function(){openEvidence(btn.dataset.eid);}); });
+  el.querySelectorAll('[data-eid]').forEach(function(btn){btn.addEventListener('click',function(){openEvidence(btn.dataset.eid);switchTab('evidence');});});
 }
 
 // ── Helpers ──
@@ -996,12 +1085,11 @@ function bindDrop(elId,onDrop){
   var el=document.getElementById(elId); if(!el) return;
   el.addEventListener('dragover',function(e){e.preventDefault();e.stopPropagation();el.classList.add('drag-over');});
   el.addEventListener('dragleave',function(e){e.preventDefault();e.stopPropagation();el.classList.remove('drag-over');});
-  el.addEventListener('drop',function(e){e.preventDefault();e.stopPropagation();el.classList.remove('drag-over');if(e.dataTransfer.files.length) onDrop(e.dataTransfer.files);});
+  el.addEventListener('drop',function(e){e.preventDefault();e.stopPropagation();el.classList.remove('drag-over');if(e.dataTransfer.files.length)onDrop(e.dataTransfer.files);});
 }
-function showModal(id){ document.querySelectorAll('.modal-box').forEach(function(m){m.style.display='none';}); document.getElementById(id).style.display='flex'; document.getElementById('modal-overlay').classList.add('visible'); }
-function hideModal(id){ document.getElementById(id).style.display='none'; document.getElementById('modal-overlay').classList.remove('visible'); }
-function flash(btnId,msg,orig){ var b=document.getElementById(btnId); b.textContent=msg; setTimeout(function(){b.textContent=orig;},1800); }
-function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function showModal(id){document.querySelectorAll('.modal-box').forEach(function(m){m.style.display='none';});document.getElementById(id).style.display='flex';document.getElementById('modal-overlay').classList.add('visible');}
+function hideModal(id){document.getElementById(id).style.display='none';document.getElementById('modal-overlay').classList.remove('visible');}
+function flash(btnId,msg,orig){var b=document.getElementById(btnId);b.textContent=msg;setTimeout(function(){b.textContent=orig;},1800);}
 </script>
 </body>
 </html>
