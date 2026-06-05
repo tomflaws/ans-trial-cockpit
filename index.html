@@ -393,13 +393,16 @@ function enterTrial() {
 
 // Witnesses
 function addWitness() {
-  const name=document.getElementById('w-name').value.trim();
-  const role=document.getElementById('w-role').value.trim();
+  const nameEl=document.getElementById('w-name');
+  const roleEl=document.getElementById('w-role');
+  const name=(nameEl?nameEl.value:'').trim();
+  const role=(roleEl?roleEl.value:'').trim();
   if (!name) return;
   witnesses.push({id:uid(),name,role});
-  document.getElementById('w-name').value='';
-  document.getElementById('w-role').value='';
-  closeM('wmodal'); renderAll();
+  if(nameEl) nameEl.value='';
+  if(roleEl) roleEl.value='';
+  document.getElementById('wmodal').style.display='none';
+  renderAll();
 }
 function removeWitness(id) {
   witnesses=witnesses.filter(w=>w.id!==id);
