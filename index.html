@@ -61,6 +61,10 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 .sb-video-btn:hover{color:var(--text-dim);background:#1a2030;}
 .sb-video-btn.sel{color:var(--blue);background:#5b8cde11;}
 .sb-video-icon{font-size:12px;flex-shrink:0;}
+.sb-photo-btn{display:flex;align-items:center;gap:6px;width:100%;font-size:11px;color:var(--text-faint);padding:4px 8px;border-radius:3px;cursor:pointer;border:none;background:none;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sb-photo-btn:hover{color:var(--text-dim);background:#1a2030;}
+.sb-photo-btn.sel{color:#81c784;background:#81c78411;}
+.sb-photo-thumb-sm{width:18px;height:18px;object-fit:cover;border:1px solid var(--border);border-radius:2px;flex-shrink:0;}
 .sb-add-btn{display:flex;align-items:center;gap:5px;width:100%;background:none;border:1px dashed var(--border2);color:var(--text-faint);font-family:'IBM Plex Sans',sans-serif;font-size:11px;padding:5px 8px;border-radius:4px;cursor:pointer;margin-top:5px;}
 .sb-add-btn:hover{border-color:var(--gold-mid);color:var(--gold);}
 .sb-add-btn:disabled{opacity:.4;cursor:not-allowed;}
@@ -132,8 +136,9 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 .vid-ctrl-btn{background:var(--bg3);border:1px solid var(--border2);color:var(--text-dim);font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 12px;border-radius:4px;cursor:pointer;white-space:nowrap;}
 .vid-ctrl-btn:hover{color:var(--text);}
 .push-video-btn{background:#5b8cde22;border:1px solid #5b8cde55;color:var(--blue);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:4px 11px;border-radius:4px;cursor:pointer;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;}
-#video-wrap{flex:1;display:flex;align-items:center;justify-content:center;background:#000;overflow:hidden;}
+#video-wrap{flex:1;display:flex;align-items:center;justify-content:center;background:#000;overflow:hidden;position:relative;}
 #video-preview{max-width:100%;max-height:100%;display:none;}
+#video-frame{position:absolute;top:0;left:0;width:100%;height:100%;border:none;}
 
 /* EMPTY */
 #content-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--text-faint);font-size:13px;background:#111;}
@@ -191,6 +196,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
     <button class="dv-ctrl-btn off" id="dv-btn-cover">Cover</button>
     <button class="dv-ctrl-btn off" id="dv-btn-page">Page</button>
     <button class="dv-ctrl-btn off" id="dv-btn-video">▶ Video</button>
+    <button class="dv-ctrl-btn off" id="dv-btn-photo">📷 Photo</button>
     <button class="dv-ctrl-btn clr" id="dv-btn-clear">Clear</button>
   </div>
 </div>
@@ -225,8 +231,15 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
       <div class="sb-divider"></div>
       <div class="sb-section" style="flex:1;overflow:hidden;display:flex;flex-direction:column;">
         <div class="sb-label">Videos (<span id="video-count-sidebar">0</span>)</div>
-        <div id="video-list-sidebar" style="overflow-y:auto;max-height:120px;"></div>
+        <div id="video-list-sidebar" style="overflow-y:auto;max-height:80px;"></div>
         <button class="sb-add-btn" id="btn-add-video-sidebar">+ Add Video</button>
+      </div>
+      <div class="sb-divider"></div>
+      <div class="sb-section" style="flex:1;overflow:hidden;display:flex;flex-direction:column;">
+        <div class="sb-label">Photos (<span id="photo-count-sidebar">0</span>)</div>
+        <div id="photo-list-sidebar" style="overflow-y:auto;max-height:80px;"></div>
+        <input type="file" accept="image/*" id="photo-file-input" style="display:none" multiple>
+        <button class="sb-add-btn" id="btn-add-photo-sidebar">+ Add Photo</button>
       </div>
     </div>
 
@@ -258,6 +271,11 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
           <div class="card-title">Videos (<span id="video-count-setup">0</span>)</div>
           <div id="video-list-setup"><p style="color:var(--text-faint);font-size:12px;">No videos added yet. Paste a Google Drive link.</p></div>
           <button class="btn-gold" style="margin-top:8px;" id="btn-add-video-setup">+ Add Google Drive Video</button>
+        </div>
+        <div class="card" style="grid-column:1/-1;">
+          <div class="card-title">Photos (<span id="photo-count-setup">0</span>)</div>
+          <div id="photo-list-setup"><p style="color:var(--text-faint);font-size:12px;">No photos added yet.</p></div>
+          <button class="btn-gold" style="margin-top:8px;" id="btn-add-photo-setup">+ Upload Photos</button>
         </div>
       </div>
       <div style="margin-top:18px;">
@@ -311,8 +329,20 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
             <button class="vid-ctrl-btn" id="btn-stop-video">■ Stop on Display</button>
           </div>
           <div id="video-wrap">
-            <iframe id="video-frame" style="width:100%;height:100%;border:none;display:none;" allowfullscreen allow="autoplay"></iframe>
+            <iframe id="video-frame" style="display:none;" allowfullscreen allow="autoplay"></iframe>
             <div id="video-msg" style="color:var(--text-faint);font-size:13px;text-align:center;padding:20px;">Select a video to preview it here.</div>
+          </div>
+        </div>
+
+        <!-- Photo viewer -->
+        <div id="photo-viewer" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+          <div class="pdf-toolbar">
+            <div class="pdf-title" id="photo-viewer-title">—</div>
+            <button class="push-cover-btn" id="btn-push-photo" style="background:#81c78422;border-color:#81c78455;color:var(--green);">▶ Show on Display</button>
+            <button class="push-page-btn" id="btn-clear-photo" style="background:var(--gold-dim);border-color:var(--gold-mid);color:var(--gold);">Clear Display</button>
+          </div>
+          <div style="flex:1;overflow:auto;display:flex;justify-content:center;align-items:center;padding:16px;background:#111;">
+            <img id="photo-preview-img" src="" alt="" style="max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 2px 20px rgba(0,0,0,.5);">
           </div>
         </div>
       </div>
@@ -388,6 +418,23 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
       <button class="btn-gold" id="save-video-btn">Add Video</button>
     </div>
   </div>
+  <!-- Photo name modal -->
+  <div class="modal-box" id="photo-modal" style="display:none;">
+    <div class="modal-head">
+      <div class="modal-head-title">Add Photos</div>
+      <button class="modal-close-x" id="close-photo-modal">✕</button>
+    </div>
+    <div class="modal-content">
+      <p style="color:var(--text-faint);font-size:12px;margin-bottom:12px;">Photos will be added using their filename. You can rename them below before saving.</p>
+      <div id="photo-name-list"></div>
+      <div class="field-label" style="margin-top:8px;">Associate with Witness (optional)</div>
+      <select class="field-select" id="input-photo-witness"></select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" id="cancel-photo-modal">Cancel</button>
+      <button class="btn-gold" id="save-photo-btn">Add Photos</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -395,9 +442,10 @@ var PASSWORD = 'ANSFlaws2024';
 var DISPLAY_KEY = 'tc_display_v6';
 var IS_DISPLAY = window.location.hash === '#display';
 
-var witnesses = [], documents = [], videos = [];
+var witnesses = [], documents = [], videos = [], photos = [];
 var activeWitnessId = null, outlines = {};
-var activeDocId = null, activeVideoId = null;
+var activeDocId = null, activeVideoId = null, activePhotoId = null;
+var pendingPhotos = [];
 var currentPdfDoc = null, currentPage = 1;
 var pendingPdfData = null;
 var pdfJsLib = null;
@@ -461,7 +509,7 @@ function bindAll() {
 
   // Modal overlay background
   document.getElementById('modal-overlay').addEventListener('click', function(e){
-    if (e.target===document.getElementById('modal-overlay')) { hideWitnessModal(); hideDocModal(); hideVideoModal(); }
+    if (e.target===document.getElementById('modal-overlay')) { hideWitnessModal(); hideDocModal(); hideVideoModal(); hidePhotoModal(); }
   });
 
   // PDF nav
@@ -475,6 +523,16 @@ function bindAll() {
   // Video controls
   document.getElementById('btn-push-video').addEventListener('click', pushVideo);
   document.getElementById('btn-stop-video').addEventListener('click', stopVideo);
+
+  // Photo
+  document.getElementById('btn-add-photo-sidebar').addEventListener('click', function(){ document.getElementById('photo-file-input').click(); });
+  document.getElementById('btn-add-photo-setup').addEventListener('click', function(){ document.getElementById('photo-file-input').click(); });
+  document.getElementById('photo-file-input').addEventListener('change', handlePhotoUpload);
+  document.getElementById('close-photo-modal').addEventListener('click', hidePhotoModal);
+  document.getElementById('cancel-photo-modal').addEventListener('click', hidePhotoModal);
+  document.getElementById('save-photo-btn').addEventListener('click', savePhotos);
+  document.getElementById('btn-push-photo').addEventListener('click', pushPhoto);
+  document.getElementById('btn-clear-photo').addEventListener('click', clearDisplay);
 
   // Keyboard
   document.addEventListener('keydown', function(e){
@@ -614,8 +672,9 @@ function openVideo(id){
   document.getElementById('pdf-viewer').style.display='none';
   document.getElementById('video-viewer').style.display='flex';
   document.getElementById('video-viewer-title').textContent=v.name;
-  document.getElementById('video-frame').src=driveEmbedUrl(v.fileId);
-  document.getElementById('video-frame').style.display='block';
+  var frame=document.getElementById('video-frame');
+  frame.src=driveEmbedUrl(v.fileId);
+  frame.style.display='block';
   document.getElementById('video-msg').style.display='none';
   renderSidebar();
 }
@@ -722,6 +781,7 @@ function bootDisplay(){
   document.getElementById('dv-btn-cover').addEventListener('click',function(){dvShow('cover');});
   document.getElementById('dv-btn-page').addEventListener('click',function(){dvShow('page');});
   document.getElementById('dv-btn-video').addEventListener('click',function(){dvShow('video');});
+  document.getElementById('dv-btn-photo').addEventListener('click',function(){dvShow('photo');});
   document.getElementById('dv-btn-clear').addEventListener('click',function(){dvShow('blank');});
   var lastAt=0;
   setInterval(function(){
@@ -738,6 +798,7 @@ function dvShow(phase){
   document.getElementById('dv-btn-cover').className='dv-ctrl-btn '+(phase==='cover'?'on':'off');
   document.getElementById('dv-btn-page').className='dv-ctrl-btn '+(phase==='page'?'on':'off');
   document.getElementById('dv-btn-video').className='dv-ctrl-btn '+(phase==='video'?'blue-on':'off');
+  document.getElementById('dv-btn-photo').className='dv-ctrl-btn '+(phase==='photo'?'on':'off');
   document.getElementById('dv-doc-name').textContent=data?data.docName:'';
 
   // Reset
@@ -763,14 +824,83 @@ function dvShow(phase){
   if(phase==='video'&&data.fileId){
     content.style.display='none';
     vid.style.display='block';
-    // Use iframe for Google Drive
     content.style.display='flex';
     content.innerHTML='<iframe src="'+driveEmbedUrl(data.fileId)+'" style="width:100vw;height:100vh;border:none;" allowfullscreen allow="autoplay"></iframe>';
+    return;
+  }
+  if(phase==='photo'&&data.photoUrl){
+    ds.classList.add('white-bg');
+    content.innerHTML='<div style="display:flex;flex-direction:column;align-items:center;gap:14px;"><img style="max-height:88vh;max-width:94vw;object-fit:contain;box-shadow:0 4px 40px rgba(0,0,0,.15);" src="'+data.photoUrl+'"><div class="dv-caption gray">'+esc(data.docName)+'</div></div>';
     return;
   }
 }
 
 function driveEmbedUrl(fileId){ return 'https://drive.google.com/file/d/'+fileId+'/preview?autoplay=1'; }
+
+// ── Photos ──
+function handlePhotoUpload(e) {
+  var files = Array.from(e.target.files); if (!files.length) return;
+  pendingPhotos = [];
+  var promises = files.map(function(file) {
+    return new Promise(function(res) {
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        pendingPhotos.push({ name: file.name.replace(/\.[^.]+$/, ''), dataUrl: ev.target.result });
+        res();
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+  Promise.all(promises).then(function() {
+    var list = document.getElementById('photo-name-list');
+    list.innerHTML = pendingPhotos.map(function(p, i) {
+      return '<div style="margin-bottom:8px;"><div class="field-label">Photo '+(i+1)+'</div><input class="field-input" id="pname-'+i+'" value="'+esc(p.name)+'" style="margin-bottom:0;"></div>';
+    }).join('');
+    var sel = document.getElementById('input-photo-witness');
+    sel.innerHTML = '<option value="">All witnesses</option>' + witnesses.map(function(w) { return '<option value="'+w.id+'">'+esc(w.name)+'</option>'; }).join('');
+    showModal('photo-modal');
+  });
+  e.target.value = '';
+}
+function hidePhotoModal() { pendingPhotos = []; hideModal('photo-modal'); }
+function savePhotos() {
+  var witnessId = document.getElementById('input-photo-witness').value;
+  pendingPhotos.forEach(function(p, i) {
+    var nameEl = document.getElementById('pname-'+i);
+    var name = nameEl ? nameEl.value.trim() || p.name : p.name;
+    photos.push({ id: newId(), name: name, dataUrl: p.dataUrl, witnessId: witnessId });
+  });
+  pendingPhotos = [];
+  hideModal('photo-modal');
+  renderAll();
+  if (photos.length) openPhoto(photos[photos.length-1].id);
+}
+function removePhoto(id) {
+  photos = photos.filter(function(p) { return p.id !== id; });
+  if (activePhotoId === id) { activePhotoId = null; showContentEmpty(); }
+  renderAll();
+}
+function openPhoto(id) {
+  var p = photos.find(function(x) { return x.id === id; }); if (!p) return;
+  activePhotoId = id; activeDocId = null; activeVideoId = null;
+  document.getElementById('content-empty').style.display = 'none';
+  document.getElementById('pdf-viewer').style.display = 'none';
+  document.getElementById('video-viewer').style.display = 'none';
+  document.getElementById('photo-viewer').style.display = 'flex';
+  document.getElementById('photo-viewer-title').textContent = p.name;
+  document.getElementById('photo-preview-img').src = p.dataUrl;
+  renderSidebar();
+}
+function pushPhoto() {
+  if (!activePhotoId) return;
+  var p = photos.find(function(x) { return x.id === activePhotoId; }); if (!p) return;
+  localStorage.setItem(DISPLAY_KEY, JSON.stringify({ type: 'photo', docName: p.name, photoUrl: p.dataUrl, pushedAt: Date.now() }));
+  var btn = document.getElementById('btn-push-photo');
+  btn.textContent = '✓ Showing'; setTimeout(function() { btn.textContent = '▶ Show on Display'; }, 1800);
+}
+function clearDisplay() {
+  localStorage.setItem(DISPLAY_KEY, JSON.stringify({ type: 'blank', pushedAt: Date.now() }));
+}
 
 // ── Render ──
 function renderAll(){
@@ -799,6 +929,13 @@ function renderSidebar(){
     return '<button class="sb-video-btn'+(activeVideoId===v.id?' sel':'')+'" data-vid="'+v.id+'"><span class="sb-video-icon">▶</span><span>'+esc(v.name)+'</span></button>';
   }).join('');
   vl.querySelectorAll('.sb-video-btn').forEach(function(btn){btn.addEventListener('click',function(){openVideo(btn.dataset.vid);});});
+
+  document.getElementById('photo-count-sidebar').textContent=photos.length;
+  var pl=document.getElementById('photo-list-sidebar');
+  pl.innerHTML=photos.map(function(p){
+    return '<button class="sb-photo-btn'+(activePhotoId===p.id?' sel':'')+'" data-pid="'+p.id+'"><img class="sb-photo-thumb-sm" src="'+p.dataUrl+'" alt=""><span>'+esc(p.name)+'</span></button>';
+  }).join('');
+  pl.querySelectorAll('.sb-photo-btn').forEach(function(btn){btn.addEventListener('click',function(){openPhoto(btn.dataset.pid);});});
 }
 
 function renderSetup(){
@@ -827,6 +964,15 @@ function renderSetup(){
   }).join(''):'<p style="color:var(--text-faint);font-size:12px;">No videos added yet.</p>';
   vsl.querySelectorAll('[data-vid-open]').forEach(function(btn){btn.addEventListener('click',function(){openVideo(btn.dataset.vidOpen);switchView('trial');});});
   vsl.querySelectorAll('[data-vid-rem]').forEach(function(btn){btn.addEventListener('click',function(){removeVideo(btn.dataset.vidRem);});});
+
+  document.getElementById('photo-count-setup').textContent=photos.length;
+  var psl=document.getElementById('photo-list-setup');
+  psl.innerHTML=photos.length?photos.map(function(p){
+    var wn=(witnesses.find(function(w){return w.id===p.witnessId;})||{}).name||'All witnesses';
+    return '<div class="doc-row"><div class="doc-row-left"><img style="height:36px;width:36px;object-fit:cover;border:1px solid var(--border);border-radius:2px;cursor:pointer;" src="'+p.dataUrl+'" data-pid-open="'+p.id+'"><div><div class="doc-name-text">'+esc(p.name)+'</div><div class="doc-meta-text">'+esc(wn)+'</div></div></div><div class="doc-row-right"><span class="badge b-exh">PHOTO</span><button class="btn-small" data-pid-open="'+p.id+'">View</button><button class="btn-danger" data-pid-rem="'+p.id+'">Remove</button></div></div>';
+  }).join(''):'<p style="color:var(--text-faint);font-size:12px;">No photos added yet.</p>';
+  psl.querySelectorAll('[data-pid-open]').forEach(function(el){el.addEventListener('click',function(){openPhoto(el.dataset.pidOpen);switchView('trial');});});
+  psl.querySelectorAll('[data-pid-rem]').forEach(function(btn){btn.addEventListener('click',function(){removePhoto(btn.dataset.pidRem);});});
 }
 
 function updateCaseLabel(){
